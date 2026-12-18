@@ -81,6 +81,7 @@ Render the approved spec to Beamer. Requirements:
 - Figures via `\includegraphics` with a clear `\graphicspath`; placeholder boxes (`\fbox`/`tikz`) where a file isn't supplied yet, clearly marked `% TODO: replace placeholder`.
 - Tables sized for projection (`\small`/`\footnotesize`, `booktabs`).
 - Math built incrementally where the spec calls for it.
+- Humanize the prose before you finish: if the `humanizer:humanizer` skill is installed, run it over the speaker notes, bullet text, captions and the Contribution frame so they read like the speaker, not a model. Keep everything that is not prose untouched: LaTeX commands, math, labels, citations, numbers and the claims themselves. Skip this silently if the skill is not available.
 
 ### 4. Hand off
 Tell the user: the compile command, which figure files to drop in, and where to toggle speaker notes. Offer a backup-slides appendix section for anticipated Q&A.
