@@ -55,7 +55,7 @@ Lectures differ from talks: they prioritize learning over persuasion. Expect sec
 If there's no plan and the talk is non-trivial, state the **one takeaway** in a sentence and a rough time budget before proceeding. Don't silently invent an arc — surface it for confirmation.
 
 ### 2. Build the slide-spec
-Produce the per-slide spec from `references/slide-spec-and-design.md` (one block per frame). Pacing: take the slide count from the user's talk length and source; as a guide, ~1 slide/minute for talks and more for derivation-heavy workshop talks. Titles are a topic plus a `Subtitle` (the specific item); put the claim in `Message`. Mark each visual's provenance (reuse paper figure / new TikZ / table / chart).
+Produce the per-slide spec from `references/slide-spec-and-design.md` (one block per frame). Slide count has no limit: let the content decide it, and use as many frames as the argument needs (one idea per frame beats cramming). Do not trim or merge frames to hit a number; only follow a count the user gives. Titles are a topic plus a `Subtitle` (the specific item); put the claim in `Message`. Mark each visual's provenance (reuse paper figure / new TikZ / table / chart).
 
 For any **method / idea / concept** slide — and across a whole **lecture** — reason about the content with `professor-mentor-technical-teaching` *before* compressing it:
 
