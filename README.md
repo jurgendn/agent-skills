@@ -169,7 +169,7 @@ Every skill lives at `skills/<category>/<skill>/`, which the CLI discovers by de
 
 ### Presentation and slides
 
-- `presentation/deck-beamer-academic` — compile-ready LaTeX Beamer decks for academic talks, seminars, conferences, defenses, and lectures.
+- `presentation/deck-beamer-academic` — compile-ready LaTeX Beamer decks for academic talks, seminars, conferences, defenses, and lectures, in a classic blue-bar style chosen automatically (matches a sample deck or institutional template when given).
 - `presentation/deck-beamer-proposal-report` — compile-ready LaTeX Beamer decks for research proposals, progress reports, milestone reviews, and final reports.
 - `presentation/deck-business-report` — PowerPoint/Canva business report decks for executives, managers, clients, pilots, and stakeholder updates.
 
