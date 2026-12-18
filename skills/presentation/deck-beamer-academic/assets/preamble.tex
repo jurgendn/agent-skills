@@ -1,24 +1,66 @@
 % ---------------------------------------------------------------------------
 % Beamer preamble for academic talks / lectures (deck-beamer-academic)
-% Compiles with pdflatex or lualatex. metropolis is recommended; if it is not
-% installed, comment out the metropolis lines and uncomment the fallback block.
+% Default look: classic blue-bar Beamer (CM Sans, solid blue frame-title bar
+% with a subtitle line, rounded shadowed blocks, author|title|date|n/N footer).
+% Uses only stock Beamer themes, so it compiles with pdflatex out of the box.
 % ---------------------------------------------------------------------------
 \documentclass[aspectratio=169,10pt]{beamer}
 
-% --- Theme: metropolis (clean, low-chrome) ---------------------------------
-\usetheme{metropolis}
-\metroset{numbering=fraction, progressbar=foot, block=fill}
-% --- Fallback if metropolis is unavailable ---------------------------------
-% \usetheme{default}
-% \usecolortheme{seahorse}
-% \setbeamertemplate{navigation symbols}{}
+% --- Theme: stock Beamer, blue bar + info footer ---------------------------
+\usetheme{default}
+\useoutertheme{infolines}          % footer: author | short title | date | n/N
+\setbeamertemplate{headline}{}
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=0.6em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}
+    \fi
+  \end{beamercolorbox}}
+\makeatother
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{enumerate items}[ball]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{caption}[default]   % "Figure: ..." captions
+% navigation symbols stay ON (part of the look); add
+% \setbeamertemplate{navigation symbols}{} to hide them.
 
-% --- Fonts & encoding ------------------------------------------------------
+% --- Colors: one blue family; blocks blue, example blocks green ------------
+\definecolor{accent}{HTML}{2A2AB8}
+\setbeamercolor{frametitle}{bg=accent,fg=white}
+\setbeamercolor{framesubtitle}{fg=white}
+\setbeamercolor{title}{bg=accent,fg=white}
+\setbeamercolor{block title}{bg=accent!85!black,fg=white}
+\setbeamercolor{block body}{bg=accent!8,fg=black}
+\setbeamercolor{block title example}{bg=green!35!black,fg=white}
+\setbeamercolor{block body example}{bg=green!8,fg=black}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{author in head/foot}{bg=accent!85!black,fg=white}
+\setbeamercolor{title in head/foot}{bg=accent,fg=white}
+\setbeamercolor{date in head/foot}{bg=accent!85!black,fg=white}
+\setbeamercolor{caption name}{fg=accent}
+\newcommand{\emphc}[1]{\textcolor{accent}{#1}}
+
+% --- Title page in a rounded blue box --------------------------------------
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{beamercolorbox}[sep=12pt,center,rounded=true,shadow=true]{title}
+    \usebeamerfont{title}\inserttitle\par
+  \end{beamercolorbox}
+  \vskip1.5em
+  \centering
+  {\usebeamerfont{author}\insertauthor\par}\vskip1em
+  {\footnotesize\insertinstitute\par}\vskip1em
+  {\insertdate\par}
+  \vfill}
+
+% --- Fonts, math -----------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-
-% --- Math ------------------------------------------------------------------
 \usepackage{amsmath, amssymb, amsthm, mathtools}
+\everymath{\displaystyle}          % large fractions/sums on slides
 
 % --- Tables & figures ------------------------------------------------------
 \usepackage{booktabs}
@@ -30,11 +72,6 @@
 \usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
 % \usepackage{pgfplots} \pgfplotsset{compat=1.18}  % uncomment for plots
 
-% --- Color: one accent for emphasis, everything else neutral ---------------
-\definecolor{accent}{HTML}{1F6FEB}
-\setbeamercolor{frametitle}{bg=accent}
-\newcommand{\emphc}[1]{\textcolor{accent}{#1}}
-
 % --- Speaker notes: uncomment to render notes alongside slides -------------
 % \setbeameroption{show notes}
 % \setbeameroption{show notes on second screen=right}
@@ -43,9 +80,8 @@
 \newcommand{\figplaceholder}[2][0.7\linewidth]{%
   \fbox{\parbox[c][0.45\textheight][c]{#1}{\centering\ttfamily TODO figure:\\ #2}}}
 
-% --- Title metadata (edit per talk) ----------------------------------------
-\title{TODO: Talk title}
-\subtitle{TODO: one-line takeaway or research vision (optional)}
-\author{TODO: Author}
+% --- Title metadata (edit per talk; \title[short]{...} feeds the footer) ---
+\title[TODO: short title]{TODO: Talk title}
+\author[TODO: Short authors]{TODO: Author}
 \institute{TODO: Affiliation}
 \date{TODO: Venue \& date}

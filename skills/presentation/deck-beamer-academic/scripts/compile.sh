@@ -9,10 +9,11 @@
 # Usage:
 #   ./compile.sh [file.tex]        # compile (defaults to the only/ﬁrst *.tex here)
 #   ./compile.sh -c [file.tex]     # compile, then remove aux files
-#   ENGINE=lualatex ./compile.sh   # override engine (default: pdflatex)
+#   ENGINE=lualatex ./compile.sh   # force latexmk/pdflatex-style engine (skips tectonic)
 #
-# Needs a LaTeX install (TeX Live / MacTeX). metropolis + pgfplots are assumed
-# by the bundled preamble; install them if compilation reports them missing.
+# Compiler order: tectonic if installed (self-contained, fetches packages, runs
+# as many passes as needed) -> latexmk -> two plain engine passes. Setting ENGINE
+# skips tectonic. The bundled preamble uses only stock Beamer packages.
 set -euo pipefail
 
 CLEAN=0
@@ -20,7 +21,7 @@ if [[ "${1:-}" == "-c" ]]; then CLEAN=1; shift; fi
 
 TEX="${1:-}"
 if [[ -z "$TEX" ]]; then
-  mapfile -t found < <(ls -1 ./*.tex 2>/dev/null || true)
+  found=(); for f in ./*.tex; do [[ -f "$f" ]] && found+=("$f"); done
   if [[ ${#found[@]} -eq 0 ]]; then
     echo "error: no .tex file given and none found in $(pwd)" >&2; exit 1
   elif [[ ${#found[@]} -gt 1 ]]; then
@@ -31,8 +32,16 @@ if [[ -z "$TEX" ]]; then
 fi
 [[ -f "$TEX" ]] || { echo "error: no such file: $TEX" >&2; exit 1; }
 
-ENGINE="${ENGINE:-pdflatex}"
 base="$(basename "${TEX%.tex}")"
+
+if [[ -z "${ENGINE:-}" ]] && command -v tectonic >/dev/null 2>&1; then
+  echo ">> compiling $TEX with tectonic"
+  tectonic -X compile --keep-logs=false "$TEX" 2>/dev/null || tectonic "$TEX"
+  echo ">> done: ${base}.pdf"
+  exit 0
+fi
+
+ENGINE="${ENGINE:-pdflatex}"
 echo ">> compiling $TEX with $ENGINE"
 
 if command -v latexmk >/dev/null 2>&1; then

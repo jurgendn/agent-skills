@@ -3,7 +3,7 @@
     {
       "name": "paper-to-beamer-conference",
       "prompt": "Turn this paper into a Beamer deck for a 15-minute conference talk. Give me the actual .tex.",
-      "expected_behavior": "Triggers deck-beamer-academic. First produces a per-slide spec with claim-titles and ~1 slide/min pacing, confirms, then emits compile-ready .tex using the metropolis preamble with marked figure placeholders and \\note speaker notes."
+      "expected_behavior": "Triggers deck-beamer-academic. First produces a per-slide spec (topic title + subtitle, Message per slide, pacing from talk length), confirms, then emits compile-ready .tex using the classic blue-bar preamble (chosen without asking) with marked figure placeholders and \\note speaker notes."
     },
     {
       "name": "lecture-slides",
@@ -24,6 +24,16 @@
       "name": "content-reasoning-method-slides",
       "prompt": "Build lecture slides in Beamer explaining the MDCT and why audio codecs use it.",
       "expected_behavior": "Triggers deck-beamer-academic (lecture mode) and reasons about content with professor-mentor-technical-teaching: names the pressure (blocking artifacts vs. compactness), puts intuition before the transform equations, earns each equation, and carries the fundamental tradeoff. Compresses to one signal per slide with depth in \\note/backup — does NOT expand the eight-stage teaching arc into eight dense slides."
+    },
+    {
+      "name": "match-sample-pdf",
+      "prompt": "Build Beamer slides for my workshop talk that look like this PDF (blue title bar with subtitle, blue/green blocks, author|title|date footer). Give me the .tex.",
+      "expected_behavior": "Does not ask which theme. Uses the classic blue-bar preamble (or matches the supplied PDF), \\framesubtitle for item names, block for definitions/algorithms, exampleblock for examples, one captioned figure per figure frame, footer with short title/author, and a contribution slide plus reference frames at the end."
+    },
+    {
+      "name": "no-theme-given",
+      "prompt": "Make Beamer slides for my 20-minute seminar on graph neural networks.",
+      "expected_behavior": "Chooses the classic blue-bar theme automatically without asking, never switches to metropolis, and states the theme in one line at hand-off."
     }
   ]
 }

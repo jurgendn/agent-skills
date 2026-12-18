@@ -21,10 +21,11 @@ exists.
 One block per slide. Keep it in markdown so the user can edit it directly.
 
 ```markdown
-### Slide N — <one-line working title that is a claim, not a label>
+### Slide N — <Title> / <optional subtitle naming the specific item>
 - **Role**: title | agenda | problem | gap | method | result | ablation | timeline | budget | risk | summary | backup
-- **Message**: the single sentence this slide must land. If you can't write one, the slide is doing two jobs — split it.
-- **Body**: the bullets / equation / statement. Max ~5 lines, ~7 words each. Use "—" for sub-points sparingly.
+- **Message**: the single sentence this slide must land (the claim lives here). If you can't write one, the slide is doing two jobs — split it.
+- **Body**: the bullets / equation / statement. Short bullets by default; a definition or derivation frame may carry one block of 2–4 lines plus up to ~4 display-equation lines. Use "—" for sub-points sparingly.
+- **Block**: (optional) `block` (definition/algorithm) | `exampleblock` (examples) | none.
 - **Visual**: figure | diagram | table | none. Describe what it shows and where it comes from (paper Fig. 3, new TikZ, screenshot, generated chart).
 - **Build**: (optional) staged reveals — "1) baseline, 2) overlay ours". Only when sequence aids understanding.
 - **Notes**: speaker notes / talking points the slide body should NOT contain.
@@ -34,8 +35,9 @@ Rules for the spec:
 
 - **One message per slide.** The `Message` field is a forcing function. "And
   also…" means a second slide.
-- The **title is the message compressed**, phrased as a claim. `Results` is a
-  label; `Adaptive walks win on all 5 benchmarks` is a claim.
+- The **title names the topic; the subtitle names the item** (`Random-Walk
+  Refinement` / `RWGP Bisection`). The `Message` carries the claim. Reserve
+  claim-titles for results frames where the finding is the point.
 - **Body is evidence for the title, not a transcript.** Anything you'd *say* but
   not *show* goes in `Notes`.
 - Mark every visual's **provenance** so the artifact step knows whether to reuse
@@ -50,9 +52,9 @@ A slide answers one question. If a listener can't say what the slide was about
 in five words, it carried too much. Density is the most common failure; when in
 doubt, split.
 
-### 2. Claim-titles
-The title is the most-read line on every slide. Spend it on the takeaway, not a
-category name.
+### 2. Titles and subtitles
+The title bar is the most-read line. Use it to orient: topic in the title, the
+specific item in the subtitle. Results frames may use a claim instead.
 
 | Weak (label) | Strong (claim) |
 |---|---|
@@ -67,12 +69,15 @@ emphasized. Use position (top-left first in LTR), size, weight, and color — in
 that order of strength.
 
 ### 4. Density limits
-- Prose: never a paragraph on a slide. Bullets are compressed speech, not
-  sentences.
-- ~6 bullets max, ~7 words each (the "6×7" heuristic — a ceiling, not a target).
-- One table per slide; ≤ 6 rows / 5 columns visible. Bigger tables are
-  appendix/backup.
-- One primary figure per slide. Two only if they're a direct comparison.
+- Prose: at most a short framing paragraph (2–3 lines) before bullets or a
+  block; never the abstract. Bullets are compressed speech.
+- ~6 bullets max; a definition block may use full sentences.
+- One idea per equation frame; if a derivation needs more than ~4 display
+  lines, split it across frames.
+- One table per slide; ≤ ~10 rows / 5 columns visible (dataset and parameter
+  tables are fine at this size). Bigger tables are appendix/backup.
+- One primary figure per slide with a `Figure:` caption. Two only if they're a
+  direct comparison; a result grid is allowed if each panel is legible.
 
 ### 5. Figure adaptation
 Paper figures are built for a reader who can zoom and reread; slides are seen
@@ -107,7 +112,7 @@ Build equations piece by piece; overlay results onto baselines. Builds should
 
 Tell the user to fix structure (not styling) when you see:
 - A slide whose `Message` you cannot write in one sentence.
-- More than ~7 slides per 10 minutes of talk (too fast to follow).
+- More than ~7 slides per 10 minutes of talk, unless most are figure or table frames shown briefly.
 - A wall-of-text slide that is really speaker notes pasted onto the canvas.
 - A figure copied from the paper at paper resolution and density.
-- Titles that are all labels — a sign the deck has no argument, just sections.
+- Repeated bare-label titles with no subtitle or `Message` — a sign the deck has no argument, just sections.
