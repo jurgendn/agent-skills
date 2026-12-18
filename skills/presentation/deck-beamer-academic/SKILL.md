@@ -81,10 +81,10 @@ Render the approved spec to Beamer. Requirements:
 - Figures via `\includegraphics` with a clear `\graphicspath`; placeholder boxes (`\fbox`/`tikz`) where a file isn't supplied yet, clearly marked `% TODO: replace placeholder`.
 - Tables sized for projection (`\small`/`\footnotesize`, `booktabs`).
 - Math built incrementally where the spec calls for it.
-- Humanize the prose before you finish: if the `humanizer:humanizer` skill is installed, run it over the speaker notes, bullet text, captions and the Contribution frame so they read like the speaker, not a model. Keep everything that is not prose untouched: LaTeX commands, math, labels, citations, numbers and the claims themselves. Skip this silently if the skill is not available.
+- Humanize the prose before you finish: call the Skill tool with `humanizer:humanizer` and pass it the speaker notes, bullet text, captions and the Contribution frame, so they read like the speaker, not a model. Make the call before deciding the skill is unavailable; do not assume it is missing. Keep everything that is not prose untouched: LaTeX commands, math, labels, citations, numbers and the claims themselves. Only if the call fails, do a manual pass for the same tells and record why.
 
 ### 4. Hand off
-Tell the user: the compile command, which figure files to drop in, and where to toggle speaker notes. Offer a backup-slides appendix section for anticipated Q&A.
+Tell the user: the compile command, which figure files to drop in, and where to toggle speaker notes. State the humanizer outcome in one line: ran, or not run with the exact error from the call. Offer a backup-slides appendix section for anticipated Q&A.
 
 Ship `scripts/compile.sh` alongside the `.tex` so the deck builds in one step with no remembered flags:
 
