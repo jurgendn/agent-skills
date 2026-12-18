@@ -130,7 +130,6 @@ Build equations piece by piece; overlay results onto baselines. Builds should
 
 Tell the user to fix structure (not styling) when you see:
 - A slide whose `Message` you cannot write in one sentence.
-- More than ~7 slides per 10 minutes of talk, unless most are figure or table frames shown briefly.
 - A wall-of-text slide that is really speaker notes pasted onto the canvas.
 - A figure copied from the paper at paper resolution and density.
 - Repeated bare-label titles with no subtitle or `Message` — a sign the deck has no argument, just sections.
