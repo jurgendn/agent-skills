@@ -65,6 +65,8 @@ For any **method / idea / concept** slide — and across a whole **lecture** —
 - Carry the **fundamental tradeoff** and one failure mode into the spec (often a single slide near the close, or Q&A prep) — don't present a method as universally good.
 - The full reasoning lives in `Notes` (what you'll *say*); the frame shows only the one signal.
 
+Order the frames by the **spine** in `references/slide-spec-and-design.md` (motivation → problem → objective → background and baseline limit → method chain → setup → results → contribution → references), dropping or merging stages the talk does not need. A short conference talk compresses the spine; a workshop or seminar walks all of it.
+
 Confirm the spec with the user before emitting LaTeX.
 
 ### 3. Emit compile-ready .tex
@@ -74,7 +76,8 @@ Render the approved spec to Beamer. Requirements:
 - One `frame` per spec block; the spec `title` becomes the `frametitle` and the optional `subtitle` becomes `\framesubtitle`.
 - Definitions and algorithms in `block`, examples in `exampleblock`, ordered steps in `enumerate`; a figure frame is one `figure` with a `\caption`.
 - `\pause` / overlay specs (`\onslide<>`, `\only<>`) for any `Build` steps.
-- Speaker `Notes` become `\note{...}` (with `\setbeameroption{show notes}` commented out for easy toggling), never on-slide text.
+- Speaker `Notes` become `\note{...}` placed inside the frame, one on every frame except title, references and pure figure/table frames that have nothing to say beyond the caption. Notes are where the explanation the slide omits lives, so a deck with none has lost half its content. Keep `\setbeameroption{show notes}` commented out for easy toggling; notes never appear as on-slide text.
+- Title metadata: fill `\title[short]`, `\author[short]`, `\institute[short]` and `\date` from the user's source. Brace bracketed affiliation keys (`Name{[a]}`) and always give `\institute` a short form, or the footer breaks. Leave `TODO` only for facts you genuinely lack, and list them at hand-off.
 - Figures via `\includegraphics` with a clear `\graphicspath`; placeholder boxes (`\fbox`/`tikz`) where a file isn't supplied yet, clearly marked `% TODO: replace placeholder`.
 - Tables sized for projection (`\small`/`\footnotesize`, `booktabs`).
 - Math built incrementally where the spec calls for it.

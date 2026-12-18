@@ -22,7 +22,7 @@ One block per slide. Keep it in markdown so the user can edit it directly.
 
 ```markdown
 ### Slide N — <Title> / <optional subtitle naming the specific item>
-- **Role**: title | agenda | problem | gap | method | result | ablation | timeline | budget | risk | summary | backup
+- **Role**: title | motivation | definition | objective | background | baseline | limitation | method | setup (datasets / compared algorithms / metrics) | result | ablation | contribution | references | backup
 - **Message**: the single sentence this slide must land (the claim lives here). If you can't write one, the slide is doing two jobs — split it.
 - **Body**: the bullets / equation / statement. Short bullets by default; a definition or derivation frame may carry one block of 2–4 lines plus up to ~4 display-equation lines. Use "—" for sub-points sparingly.
 - **Block**: (optional) `block` (definition/algorithm) | `exampleblock` (examples) | none.
@@ -30,6 +30,24 @@ One block per slide. Keep it in markdown so the user can edit it directly.
 - **Build**: (optional) staged reveals — "1) baseline, 2) overlay ours". Only when sequence aids understanding.
 - **Notes**: speaker notes / talking points the slide body should NOT contain.
 ```
+
+### The spine (default order)
+
+Derived from a 47-frame workshop deck that walks a paper end to end. Each stage
+is a run of frames sharing one title, with the `\framesubtitle` naming the item:
+
+1. **Title** (rounded blue title box).
+2. **Motivation** — real-world setting, 2–3 concrete examples (`exampleblock`).
+3. **Problem definition** — formal statement in a `block`; then the **objective** as 2 bullets.
+4. **Background** — the standard formulation (e.g. the quality measure) as one definition `block`; the baseline method in a `block` with `enumerate`ed steps.
+5. **Baseline limitation** — what existing extensions do, then the *one* failure the paper fixes, shown on a small figure.
+6. **Method** — one sub-topic per run of frames: setup → rule → criterion/gain formula → algorithm figure; a closing pipeline diagram composing the parts.
+7. **Experimental setup** — datasets (table), compared algorithms (table), benchmarking procedure (diagram), evaluation metrics (formula frames).
+8. **Results** — one captioned figure frame per dataset/metric/regime, titled by topic with the metric as subtitle.
+9. **Contribution** — 3 bullets, then **References** (1–2 frames).
+
+Short conference talks keep stages 2, 3, 5, 6, 8, 9 and compress the rest; the
+order does not change.
 
 Rules for the spec:
 

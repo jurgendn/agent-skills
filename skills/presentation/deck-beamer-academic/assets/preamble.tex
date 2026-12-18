@@ -81,7 +81,11 @@
   \fbox{\parbox[c][0.45\textheight][c]{#1}{\centering\ttfamily TODO figure:\\ #2}}}
 
 % --- Title metadata (edit per talk; \title[short]{...} feeds the footer) ---
+% Pitfalls: (1) bracketed author keys like [a] must be braced -- write
+% Name{[a]} -- or \author parses them as the optional argument.
+% (2) always give \institute a short form [..]; a long or \footnotesize
+% institute otherwise leaks into the footer.
 \title[TODO: short title]{TODO: Talk title}
 \author[TODO: Short authors]{TODO: Author}
-\institute{TODO: Affiliation}
+\institute[TODO: short inst.]{TODO: Affiliation}
 \date{TODO: Venue \& date}
