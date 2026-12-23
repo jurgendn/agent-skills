@@ -380,6 +380,17 @@ aggregate every run matching a configuration and never the maximum or the best f
 report a bootstrap interval rather than only a standard deviation, and treat a wide
 interval as a demand for more seeds rather than an invitation to a bolder claim.
 
+**A gap is not reported open until someone has looked for its solution.** The
+`gap-finder` field scan records `closed by` / `partly closed by` / `not found
+closed` / `unchecked`, never "open", and compares exact statements, since a
+result under stronger assumptions closes only part of a gap. The motivating
+observation is one case study: of 13 Erdős problems listed as open that an AI
+agent addressed, 8 turned out to be already solved in the literature
+(arXiv 2601.22401, abstract). Separately, LLM-generated ideas lost their novelty
+advantage once experts executed them (arXiv 2506.20803, abstract, NLP only), so
+the skill does not rank by model-judged novelty. The "worth solving" screens are
+a design choice, not a tested result.
+
 **A gap is an absence; a motivation is a consequence.** Finding a hole in the
 literature and justifying work on it are different jobs, so `gap-finder` and
 `gap-motivation-builder` are separate skills. The design follows the

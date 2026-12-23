@@ -1,17 +1,20 @@
 ---
 name: gap-finder
-description: Read a research paper and surface publishable theoretical gaps — unstated assumptions, loose bounds, missing guarantees, unjustified heuristics, and settings the theory does not cover. Trigger whenever the user shares a paper and asks to find weaknesses, gaps, open problems, hidden assumptions, or room to extend it. Also trigger on "lemma autopsy", "weekly referee exercise", or requests to weaken one hypothesis in a lemma and locate the first proof step that breaks before reading the authors' discussion. Do NOT use for literature surveys (literature-triangulation), stress-testing the user's own conjecture (theory-counterexample-hunter), writing a peer review (peer-review-writer), or finding papers.
+description: >-
+  Find research gaps worth solving, in one paper or across a field, and check each is not already closed — unstated assumptions, loose bounds, missing guarantees, unjustified heuristics, unexplained results, settings no work covers. Trigger when the user shares a paper and asks for weaknesses, gaps, open problems, hidden assumptions or room to extend it; or gives a topic or set of papers and asks "find the gap", "what is still open in X", "what could I work on in X", "find me a research question". Also trigger on "lemma autopsy", "weekly referee exercise", or requests to weaken one hypothesis in a lemma and locate the first proof step that breaks before reading the authors' discussion. Do NOT use to map or summarise a literature (literature-triangulation), justify a gap already chosen (gap-motivation-builder), stress-test the user's own conjecture (theory-counterexample-hunter), write a peer review (peer-review-writer), or just find papers.
 ---
 
 # Gap Finder
 
-Read a paper. Find where the theory is thin.
+Read a paper, or a field's papers. Find where the theory or the evidence is thin.
 
-The goal is not to "critique" the paper in a reviewer sense. The goal is to find **publishable theoretical gaps** — places where a mathematician could contribute something new. A gap is valuable when: (1) the method works empirically but lacks theoretical justification, (2) the theory exists but under assumptions that don't match practice, or (3) a natural generalization is left open.
+The goal is not to "critique" the paper in a reviewer sense. The goal is to find **gaps worth solving** — places where someone could contribute something new, however modest. A gap is valuable when: (1) the method works empirically but lacks theoretical justification, (2) the theory exists but under assumptions that don't match practice, or (3) a natural generalization is left open.
 
 ## Mode selection
 
-- **Full gap scan:** run Steps 1–5 below.
+- **Field scan** (a topic or several papers): read `references/field-scan.md` and
+  follow it. Steps 1–5 below are not needed unless one paper needs a close read.
+- **Full gap scan** (one paper): run Steps 1–5 below.
 - **Weekly lemma autopsy:** run the compact protocol below on exactly one lemma.
 
 ## Weekly lemma autopsy
@@ -135,7 +138,7 @@ For each guarantee, ask:
 
 ## Step 4: Identify the structural gaps
 
-These are the most publishable kind — not a weakness in a specific theorem, but a missing piece in the paper's overall theoretical architecture:
+These are often the most valuable kind — not a weakness in a specific theorem, but a missing piece in the paper's overall theoretical architecture:
 
 **Theory-practice gap.** The method includes a component (a heuristic, a hyperparameter choice, an initialization scheme) that has no theoretical justification. The experiments show it matters, but there's no theorem explaining why or when.
 
@@ -151,9 +154,12 @@ These are the most publishable kind — not a weakness in a specific theorem, bu
 
 ## Step 5: Rank and report
 
-Not all gaps are worth pursuing. Rank each gap by:
+Not all gaps are worth pursuing. Before reporting a gap, check the paper's
+appendix and any later work you can reach: mark it `closed by X`, `partly closed
+by X; what remains: ...`, `not found closed` (say what you checked) or
+`unchecked`. Never claim it is open on memory alone. Rank each gap by:
 
-- **Publishability.** Would closing this gap be a paper? A section of a paper? A footnote?
+- **Evidence.** Shown by a counterexample or a theorem that visibly misses the case, or only suspected?
 - **Tractability.** Is there a plausible proof strategy, or is this a known hard open problem?
 - **Relevance to the user's research.** (If context is available — e.g., the user works on random walks, GNNs, spectral methods — flag gaps that connect to their tools.)
 
@@ -166,11 +172,12 @@ The structured summary from Step 1, kept concise.
 For each gap, state:
 - **What's missing:** one sentence
 - **Why it matters:** one sentence
+- **Closure:** status and what was checked
 - **How hard it looks:** easy extension / moderate / hard open problem / unclear
 - **Proof strategy hint:** if one exists — what tool or technique might work
 - **Connects to:** related work or frameworks the user could leverage
 
-Order gaps by estimated publishability × tractability, best first.
+Order gaps by strength of evidence, then tractability, best first.
 
 ### What's solid
 Briefly note what the paper *does* prove well — both for fairness and so the user knows which parts to build on rather than attack.
