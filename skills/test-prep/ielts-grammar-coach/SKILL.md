@@ -1,7 +1,13 @@
 ---
 name: ielts-grammar-coach
 description: >-
-  Coach and score English grammar for IELTS, focused on the Grammatical Range & Accuracy (GRA) criterion — estimate a GRA band (X/9) against the descriptors, then diagnose and durably fix the specific errors holding the band down. Use when the user says "score my grammar", "what's my GRA band", "my grammar is stuck at 6", "why is this sentence wrong", "fix the grammar in my essay/answer", "raise my Grammatical Range and Accuracy", "what grammar mistakes do I keep making", or pastes IELTS writing/speaking text and wants the grammar assessed and corrected. Uses coded corrective feedback (mark the error, let the user self-correct), Vietnamese-L1 contrastive diagnosis, a persistent error ledger with spaced re-probes, and targeted drills from the user's own mistakes. Also works in a general-English mode (no band) for everyday text. Distinct from ielts-writing-task2 / ielts-speaking-coach, which score the WHOLE task across all four criteria — this skill isolates GRA and drills the recurring errors. Not for aggregating a whole practice vault into a report (use ielts-progress-reporter).
+  Coach and score English grammar for IELTS on the Grammatical Range & Accuracy (GRA) criterion — estimate a GRA band (X/9) against the descriptors,
+  then diagnose and durably fix the specific errors holding it down. Use when the user says "score my grammar", "what's my GRA band", "my grammar is
+  stuck at 6", "why is this sentence wrong", "fix the grammar in my essay/answer", "what grammar mistakes do I keep making", or pastes IELTS
+  writing/speaking text for grammar assessment. Uses coded corrective feedback (mark the error, user self-corrects), Vietnamese-L1 contrastive
+  diagnosis, a persistent error ledger with spaced re-probes, and drills from the user's own mistakes; also a general-English mode (no band). Distinct
+  from ielts-writing-task2 / ielts-speaking-coach, which score the WHOLE task on all four criteria, and from ielts-progress-reporter, which aggregates a
+  vault into a report.
 ---
 
 # IELTS Grammar Coach

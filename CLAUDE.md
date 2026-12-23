@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> `AGENTS.md` is a symlink to this file so non-Claude agents read the same rules. Edit `CLAUDE.md` only; never replace the symlink with a copy.
+
 ## Repository purpose
 
 This repository is for authoring and collecting agent skills focused on research workflows, industrial R&D, paper writing, PhD applications, language test preparation, presentation/deck building, and implementation-heavy coding work. Skills should help agents support research ideation, literature grounding, industry problem framing, solution design, pilot evaluation, implementation, reproducibility, paper writing, reviewer response, artifact release, research-oriented applications, IELTS preparation, slide/deck production, and coding support.
@@ -99,7 +101,8 @@ After any skill add / edit / move / removal, run these checks:
 ```bash
 git status
 
-# 1. Frontmatter must PARSE AS YAML, not merely look right.
+# 1. Frontmatter must PARSE AS YAML, not merely look right, and the
+#    description must stay within the spec's 1024-character cap.
 #    A plain scalar containing ": " is invalid and the skills CLI drops the
 #    skill SILENTLY — no error, it just vanishes from the listing. Use `>-`
 #    block style for any description containing quotes, colons, or examples.
@@ -109,7 +112,9 @@ for r,_,fs in os.walk("skills"):
     if "SKILL.md" not in fs: continue
     m=re.match(r"^---\n(.*?)\n---",open(os.path.join(r,"SKILL.md")).read(),re.S)
     fm=yaml.safe_load(m.group(1))
-    assert fm["name"]==os.path.basename(r), r'
+    assert fm["name"]==os.path.basename(r), r
+    # Agent Skills spec: description <= 1024 chars (description alone, not name+description)
+    assert len(fm["description"])<=1024, (r, len(fm["description"]))'
 
 # 2. Registries must agree: skills.json <-> disk <-> README catalog, all 3 equal.
 # 3. Depth: no SKILL.md more than two levels under skills/ (see Structure above).

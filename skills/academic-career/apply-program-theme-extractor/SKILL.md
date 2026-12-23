@@ -1,16 +1,14 @@
 ---
 name: apply-program-theme-extractor
 description: >-
-  Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its declared theme, or, where none is
-  published, its operative theme inferred from official evidence. Use whenever the user asks "what is this programme's theme", "what does this call actually
-  want", "is this track themed or open", "the landing page doesn't say what they focus on", "what do these 12 programmes each specialise in", or wants a
-  candidate list of targets characterised before any of them is compared against a profile. Works applicant-free and over many targets at once, producing a
-  reusable theme dossier per target. Distinct from apply-program-fit-mapper, which needs the applicant's evidence and issues the four-way
-  fit verdict — route there once a profile enters. Distinct from apply-research-direction-mapper, which maps one person's research direction rather than
-  an institution's selection scope. Also builds, on request for shortlisted targets, a programme profile kept apart from the theme — the
-  programme's verified selling points, the graduate it intends to produce, and its expected learning outcomes — for questions like "why should I
-  choose this track", "what makes this programme different", "what kind of graduate does this scholarship want to produce", "what will I actually learn
-  there", or material for a "why this programme" paragraph or interview answer.
+  Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its declared theme, or, where none
+  is published, its operative theme inferred from official evidence. Use whenever the user asks "what is this programme's theme", "what does this call
+  actually want", "is this track themed or open", "the landing page doesn't say what they focus on", or "what do these 12 programmes each specialise
+  in", or wants a candidate list characterised before any is compared against a profile. Applicant-free; works over many targets at once. On request for
+  shortlisted targets it also builds a programme profile (selling points, intended graduate, learning outcomes) for "why should I choose this track",
+  "what makes this programme different" or
+  "what will I actually learn there". Not apply-program-fit-mapper (needs the applicant's evidence; route there once a profile enters) and not
+  apply-research-direction-mapper (one person's research direction).
 ---
 
 # Program Theme Extractor
