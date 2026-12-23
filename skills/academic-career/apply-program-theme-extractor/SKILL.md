@@ -1,16 +1,14 @@
 ---
 name: apply-program-theme-extractor
 description: >-
-  Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its declared theme, or, where none is
-  published, its operative theme inferred from official evidence. Use whenever the user asks "what is this programme's theme", "what does this call actually
-  want", "is this track themed or open", "the landing page doesn't say what they focus on", "what do these 12 programmes each specialise in", or wants a
-  candidate list of targets characterised before any of them is compared against a profile. Works applicant-free and over many targets at once, producing a
-  reusable theme dossier per target. Distinct from apply-program-fit-mapper, which needs the applicant's evidence and issues the four-way
-  fit verdict — route there once a profile enters. Distinct from apply-research-direction-mapper, which maps one person's research direction rather than
-  an institution's selection scope. Also builds, on request for shortlisted targets, a programme profile kept apart from the theme — the
-  programme's verified selling points, the graduate it intends to produce, and its expected learning outcomes — for questions like "why should I
-  choose this track", "what makes this programme different", "what kind of graduate does this scholarship want to produce", "what will I actually learn
-  there", or material for a "why this programme" paragraph or interview answer.
+  Determine what a programme, track, specialisation pathway, doctoral school, or funding call actually selects for — its declared theme, or else its
+  operative theme inferred from official evidence, searching the funder, EU and host-country policy behind it. Use whenever the user asks "what is this
+  programme's theme", "what does this call actually want", "what policy is behind this call", "is this track themed or open", "the landing page doesn't
+  say what they focus on", or "what do these 12 programmes each specialise in", or wants a candidate list characterised. Applicant-free. On request for
+  shortlisted targets it also builds a programme profile (selling points, intended graduate, outcomes) for "why should I choose this track", "what
+  makes this programme different" or "what will I actually learn there". Not
+  apply-program-fit-mapper (needs the applicant's evidence) and not
+  apply-research-direction-mapper (one person's research direction).
 ---
 
 # Program Theme Extractor
@@ -66,6 +64,15 @@ Inference is search-expensive and the cost scales with the candidate list, so ru
 
 **Pass A — cheap, every target.** Fetch only the programme or consortium page (plus each pathway page) and the **current cycle's** call, admission page, or vacancy text. This answers one question: *is a theme declared here or not?* Targets that come back `declared` are finished — go to step 3 and stop. Targets that come back `link needed` are finished too.
 
+**Policy pass — after pass A, for targets that survive the user's filters.** Search the official policy behind the target, working outward from the money: the funder's strategy or work programme, then the supranational body (the EU or another body that publishes policy, never a regional generalisation), then the host country's research or education strategy. The funder's country may not be the host country; for a consortium start with the funder, then search the coordinating country and the countries of the pathways still under consideration, not every partner. Host-country policy is searched even when the funder is supranational. A **trend** is a dated change across official strategies, budgets or successive calls; news commentary is not one. Record issuer, period covered, URL and access date, and reuse one lookup across the whole list.
+
+Mark each finding:
+
+- `linked` — a programme or funder page adopts it (cites it, or names its priorities as the basis of the call). Quote both documents. The adopting page counts in its normal evidence tier; the policy explains what that page means.
+- `background` — nothing shows adoption. Report it, but it cannot pass a gate, change the status, drop a target, or go downstream as a theme.
+
+A declared theme always wins over a policy trend. Where they disagree, report the mismatch.
+
 **Pass B — expensive, only where pass A found nothing declared *and* the target is still a live candidate.** Ask the user which targets survive their other filters (country, funding, degree level, deadline) before spending here; inferring themes for fifteen programmes when four survive is the main waste this skill can cause. Then fetch, recording URL plus access date for each:
 
 - the stated objectives, mission, or strategic-plan page behind the programme
@@ -78,7 +85,7 @@ Where the pages cannot be located, or the cycle's call is unpublished, output `l
 
 ### 3. Extract the declared theme, if there is one
 
-Take the institution's own wording verbatim, with its source. Then **decompose** it into the concrete research activities it actually covers. Umbrella phrases — "digital and green transition", "smart society", "sustainable industry" — are containers, not topics; pathway descriptions, module lists, partner composition, and example projects show what the container holds. Where the container is genuinely broad, record it as broad rather than narrowing it.
+Take the institution's own wording verbatim, with its source. Then **decompose** it into the concrete research activities it actually covers. Umbrella phrases — "digital and green transition", "smart society", "sustainable industry" — are containers, not topics; pathway descriptions, module lists, partner composition, and example projects show what the container holds. A `linked` policy may decode an umbrella phrase into its stated priority areas, attributed to the policy and the adopting page. Where the container is genuinely broad, record it as broad rather than narrowing it.
 
 ### 4. Where no theme is declared, test for an operative one
 
@@ -88,6 +95,8 @@ Only after step 3 finds nothing declared, and only for targets that reached pass
 - **Tier 2 — curriculum and output.** Compulsory modules first, then specialisation options, past or example thesis titles, graduate destinations.
 - **Tier 3 — people composition, in aggregate only.** The published research-area listing, or the faculty/partner roster read as a *distribution*, and only where that roster is narrow and published as the programme's scope.
 - **Tier 4 — framing language.** Repeated vocabulary across objectives, news, and admission pages. The weakest tier and the easiest to over-read.
+
+Use the policy findings to decide what to look for in these tiers. They do not replace the tiers.
 
 Three gates. An operative theme must pass all three, or the answer is `genuinely open`.
 
@@ -100,7 +109,7 @@ Three gates. An operative theme must pass all three, or the answer is `genuinely
 ### 4b. What is not evidence about a programme's theme
 
 - **An individual professor's research.** It is *their* direction, not the institution's selection scope, and generalising from three faculty pages invents a criterion nobody published. Person-level direction belongs to `apply-research-direction-mapper`. Only the aggregate roster distribution in tier 3 counts here.
-- **The country.** A nation has no theme. A country enters only where it produces a **documented institutional mechanism**, and only through the falsifiable chain *geopolitical objective → programme objective → published selection criterion* — which is already captured when step 2 fetches the funder's own mission page. "Programmes in this country tend to emphasise X" is a cultural prior, not published selection content, and must never appear in a dossier.
+- **The country on its own.** A nation has no theme. Its policy counts only when `linked`, through the chain *policy objective → programme or funder page that adopts it → what is selected*. A `background` policy is context for the user, not evidence. "Programmes in this country tend to emphasise X" is a cultural prior and must never appear in a dossier.
 - **The programme's name, its department, its ranking, or your prior knowledge of the field.**
 - **Selling points.** "Why study with us" copy, rankings claims, and brochure differentiators are the programme persuading applicants, not publishing a selection criterion. They are not even tier-4 framing evidence: they cannot count toward any gate and can never drop a target. They belong in the programme profile (step 6) only.
 
@@ -178,6 +187,11 @@ One block per target.
 - **Excludes:** [what this scope rules out — if nothing, the status is `genuinely open`, not `inferred`]
 - **Not published by the institution** — may inform emphasis, must never be quoted as the programme's declared scope, and cannot drop this target.
 
+## Policy context
+| Policy or trend | Issuer, period | URL, accessed | Adopting page | linked / background |
+|---|---|---|---|---|
+<!-- "none found" is a valid row; say which levels were searched -->
+
 ## Pathways (multi-pathway targets)
 | Pathway | Declared scope | Status |
 |---|---|---|
@@ -213,10 +227,10 @@ For a candidate list, precede the blocks with a one-row-per-target summary table
 
 ## Quality bar
 
-A strong output lets the user say what each target selects for, and cite where that came from. Every theme traces to a fetched page with a date. No target carries a scope the institution did not publish without an `inferred` label attached, and no target is dropped on an inferred theme. Targets whose pages could not be found are visible as `link needed` rather than quietly missing. A programme profile contains nothing that would change for a different applicant. In it, no `advertised` claim is presented as a differentiator without the swap test, and no graduate profile appears that the institution did not publish.
+A strong output lets the user say what each target selects for, and cite where that came from. Every theme traces to a fetched page with a date. No target carries a scope the institution did not publish without an `inferred` label attached, and no target is dropped on an inferred theme. Targets whose pages could not be found are visible as `link needed` rather than quietly missing. No `background` policy has leaked into a theme. A programme profile contains nothing that would change for a different applicant. In it, no `advertised` claim is presented as a differentiator without the swap test, and no graduate profile appears that the institution did not publish.
 
 Two counts are worth watching as a self-check. If `inferred` is firing on most targets, the exclusion test is not being applied and the dossiers are describing fields rather than scopes. If pass B ran on targets the user had already ruled out on country, funding, or deadline, the search budget was spent on nothing.
 
 ## Volatility
 
-Themes, specialisation names, pathway lists, and topic restrictions change every cycle, and institutions differ within every country. This skill encodes the **extraction method only** — there is deliberately no catalogue of programmes and their themes, because such a catalogue would be wrong within a cycle. Re-extract per cycle.
+Themes, specialisation names, pathway lists, topic restrictions, and the policies behind them change every cycle, and institutions differ within every country. This skill encodes the **extraction method only** — there is deliberately no catalogue of programmes and their themes, because such a catalogue would be wrong within a cycle. Re-extract per cycle.

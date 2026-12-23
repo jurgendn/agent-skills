@@ -502,10 +502,12 @@ at all. An individual person's research is not an institution's selection
 scope — generalising from a few faculty pages manufactures a criterion nobody
 published — so person-level inference stays with
 `apply-research-direction-mapper` and only aggregate, published roster
-composition counts at the programme level. A country is likewise not evidence:
-it enters only through the family's existing falsifiable chain (geopolitical
-objective → programme objective → published selection criterion), never as a
-national tendency. And because live-lookup methods scale their cost with the
+composition counts at the programme level. A country is likewise not evidence
+on its own. The skill actively searches funder, supranational and host-country
+policy, but a policy counts only when a programme or funder page adopts it
+(policy objective → adopting page → what is selected); otherwise it is reported
+as background, never as a theme or a national tendency. This is a design choice,
+not a tested result. And because live-lookup methods scale their cost with the
 candidate list, the search itself is budgeted — a cheap pass over every target
 answering only "declared or not", then the expensive inference pass restricted
 to targets still alive after the user's other filters, with an explicit

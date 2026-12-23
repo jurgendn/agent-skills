@@ -1,7 +1,13 @@
 ---
 name: flow-paper-lifecycle
 description: >-
-  Orchestrate a research paper end-to-end — from raw idea through literature grounding, experiment design, implementation, results, writing, submission, rebuttal, and artifact release. Use whenever the user wants to drive a whole paper rather than one stage: "help me write this paper from scratch", "where am I in the paper process", "what should I do next on this project", "take this from idea to submission", "I have results, get me to a draft", "manage my paper workflow", or hands over a project and asks for the path to a venue. Also use it for the writing phase itself — "draft the introduction", "outline this paper", "how should I structure this", "turn this spine into a draft", "my first paper" — which it owns as a phase-gated stage-group (stage 10) rather than delegating. This is otherwise a ROUTER that sequences existing singleton skills with stage gates; it does not do the ideation or experiments itself. For a single narrow section, invoke that section's skill directly (e.g. abstract-and-intro-writer, method-section-writer, results-writeup). For PhD application packages use flow-phd-application. For talks/decks use the presentation skills.
+  Orchestrate a research paper end-to-end — idea, literature grounding, experiments, implementation, results, writing, submission, rebuttal, artifact
+  release. Use whenever the user wants to drive a whole paper rather than one stage: "help me write this paper from scratch", "where am I in the paper
+  process", "what should I do next on this project", "take this from idea to submission", "I have results, get me to a draft", or hands over a project
+  and asks for the path to a venue. Also owns the writing phase itself (stage 10): "draft the introduction", "outline this paper", "turn this spine into
+  a draft", "my first paper". Otherwise a ROUTER that sequences singleton skills with stage gates; it does not do ideation or experiments itself. For
+  one narrow section use that section's skill (abstract-and-intro-writer, method-section-writer, results-writeup); for PhD applications use
+  flow-phd-application; for talks/decks use the presentation skills.
 ---
 
 # Paper Lifecycle Orchestrator
