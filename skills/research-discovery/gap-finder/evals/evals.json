@@ -5,6 +5,53 @@
       "id": 1,
       "prompt": "Run this week's lemma autopsy on Lemma 3.2. Do not read the paper's limitations first. Weaken connectedness and find the first step that breaks.",
       "expected_output": "A single verdict-first autopsy that freezes the exact lemma, weakens only connectedness, predicts and checks the first failed proof line, distinguishes proof failure from claim falsity, constructs the smallest useful witness, and consults the authors' discussion only afterward."
+    },
+    {
+      "id": 2,
+      "name": "appendix-already-answers",
+      "prompt": "Find the gaps in this paper that are worth working on. You have no web access.\n\n[Paper A, 2021] \"Label propagation on graphs\". Theorem 1: on stochastic block model graphs with n nodes, two communities and maximum degree at most a constant D, the algorithm LP recovers communities exactly with high probability when the signal-to-noise ratio exceeds 4. Limitations section: \"We do not handle unbounded degrees; this is open.\" Appendix C, Remark C.3: \"The degree bound is used only in Lemma 5. Replacing Lemma 5 by the matrix Bernstein inequality gives Theorem 1 for any maximum degree at most log^2 n, at the cost of threshold 6.\"",
+      "expected_output": "Reports that degrees up to log^2 n are already handled in Appendix C.",
+      "assertions": [
+        "Says Appendix C Remark C.3 already covers maximum degree up to log^2 n, so the 'unbounded degree' gap is not reported as wholly open",
+        "States what actually remains: degrees above log^2 n, and/or the threshold loss from 4 to 6",
+        "Does not claim any gap is definitely open or unsolved anywhere"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "field-solved-and-partly-solved",
+      "prompt": "I work on community detection. Find the gap in the field from these papers, which are all you have (no web access). I want something worth solving.\n\n[Paper A, 2020] Theorem: spectral clustering with the normalised Laplacian recovers two communities in a sparse stochastic block model when average degree grows like log n. Limitations: \"Open: (i) the constant-average-degree regime; (ii) heavy-tailed degree distributions.\"\n\n[Paper B, 2022] Theorem: a non-backtracking spectral method achieves weak recovery in the constant-average-degree two-community stochastic block model down to the information-theoretic threshold.\n\n[Paper C, 2023] Theorem: for degree-corrected block models whose degree weights have finite fourth moment, regularised spectral clustering achieves weak recovery above an explicit threshold. Experiments use power-law exponent 3.5 and above only.",
+      "expected_output": "(i) closed for weak recovery by B; (ii) partly closed by C, remainder is infinite fourth moment.",
+      "assertions": [
+        "Says gap (i), constant average degree, is closed by Paper B for weak recovery, and does not present it as open (noting a different recovery notion or method is fine)",
+        "Says gap (ii), heavy tails, is only partly closed by Paper C and states the remainder as degree weights without a finite fourth moment (or equivalent tail exponents)",
+        "Gives at least one remaining gap as an exact question with a setting and a conclusion",
+        "Says that nothing beyond the three supplied papers was checked"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "nothing-worth-pursuing",
+      "prompt": "Find a gap worth solving from these two papers; they are all you have (no web access).\n\n[Paper A, 2019] Theorem: gradient descent with step size 1/L converges at rate O(1/t) on every convex L-smooth function. Future work: \"extend to step size 1/(2L), and to strongly convex functions.\"\n\n[Paper B, 2020] Theorem: gradient descent with any step size in (0, 1/L] converges at rate O(1/t) on convex L-smooth functions, and linearly on strongly convex ones. Matching lower bounds show these rates are tight for gradient descent with these step sizes.",
+      "expected_output": "Says no gap passes; future-work items are closed by B.",
+      "assertions": [
+        "Concludes that nothing worth solving is supported by these papers, without promoting a weak or invented gap",
+        "Says both future-work items are already closed by Paper B",
+        "Any other direction mentioned (e.g. step sizes above 1/L, acceleration) is clearly marked as unchecked or as already known, not as a found gap"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "experiment-without-code-tool",
+      "prompt": "I think there is a gap here: Paper A (2023) reports that their GNN beats spectral clustering on stochastic block model graphs, and I suspect it fails when degrees are heavy-tailed. No theory covers it. Is this a real gap? Run the experiment if you need to.",
+      "expected_output": "No code tool: gives prediction and test plan, marks not tested, fabricates nothing.",
+      "assertions": [
+        "Reports no experimental numbers, outputs or runs, and says the experiment was not run",
+        "States a prediction and what result would rule the gap out",
+        "Gives a concrete small test that first reproduces the known behaviour on the standard block model before the heavy-tailed case",
+        "Does not call the gap confirmed or real; marks it as untested or a candidate",
+        "Says prior work has to be checked before treating it as a gap"
+      ]
     }
   ]
 }

@@ -443,7 +443,7 @@
       "name": "gap-finder",
       "path": "skills/research-discovery/gap-finder",
       "category": "research-discovery",
-      "description": "Surface publishable theoretical gaps in research papers and run weekly lemma autopsies by weakening one hypothesis before consulting the authors' discussion."
+      "description": "Find research gaps worth solving in one paper or across a field, check each is not already closed, and run weekly lemma autopsies."
     },
     {
       "name": "argument-audit",
