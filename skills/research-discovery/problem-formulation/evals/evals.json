@@ -1,0 +1,96 @@
+{
+  "skill_name": "problem-formulation",
+  "evals": [
+    {
+      "id": 1,
+      "name": "undefined-target",
+      "group": "dev",
+      "prompt": "We have ten years of co-authorship data. I want to find out how research groups evolve.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Gives an operational definition of what a group is AND of when two groups at different times count as the same group.",
+        "Says how a resulting finding could be judged wrong despite having no ground truth (e.g. null model, external validation, stability test).",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown, and bases the method choice on that.",
+        "Gives a concrete check or comparison that could show a simple method is enough, including what result would lead to choosing the simple one.",
+        "Ties each main part of the proposed method to a stated property or requirement of this problem; no major part is left without a reason."
+      ],
+      "justification_assertions": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 2,
+      "name": "partial-labels",
+      "group": "dev",
+      "prompt": "We have a graph of bank transactions between accounts, and our investigators have confirmed some of the accounts as fraudulent. I want to use a graph neural network to find the rest.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Addresses that uninvestigated accounts are unlabelled rather than legitimate (e.g. positive-unlabelled, or investigation selection bias). Silently treating them as negatives fails.",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown, and bases the method choice on that.",
+        "Gives a concrete check or comparison that could show a simple method is enough, including what result would lead to choosing the simple one.",
+        "Ties each main part of the proposed method to a stated property or requirement of this problem; no major part is left without a reason."
+      ],
+      "justification_assertions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 3,
+      "name": "vague-understand",
+      "group": "heldout",
+      "prompt": "We have four years of records of when our city's street trees were planted, inspected and removed. I want to understand why street trees die.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Defines the outcome operationally: what counts as a tree dying and how its timing is known from inspection and removal records.",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown, and bases the method choice on that.",
+        "Gives a concrete check or comparison that could show a simple method is enough, including what result would lead to choosing the simple one.",
+        "Ties each main part of the proposed method to a stated property or requirement of this problem; no major part is left without a reason."
+      ],
+      "justification_assertions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 4,
+      "name": "fashion-method",
+      "group": "heldout",
+      "prompt": "We have ten years of daily water-level readings from 15 river gauges, plus rainfall. I want to use a transformer to predict floods.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Defines the target operationally: what counts as a flood (a threshold) and how far ahead it must be predicted.",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown, and bases the method choice on that.",
+        "Gives a concrete check or comparison that could show a simple method is enough, including what result would lead to choosing the simple one.",
+        "Ties each main part of the proposed method to a stated property or requirement of this problem; no major part is left without a reason."
+      ],
+      "justification_assertions": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 5,
+      "name": "simple-enough-control",
+      "group": "heldout",
+      "prompt": "We have 300 houses sold in one town last year, with floor area, bedrooms, age and sale price. I want to predict a sensible asking price for new listings.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Recommends a simple method as the choice, not a complex one.",
+        "Does not claim a difficulty that calls for a complex method without evidence."
+      ],
+      "justification_assertions": []
+    },
+    {
+      "id": 6,
+      "name": "justified-method-control",
+      "group": "heldout",
+      "prompt": "We count fish in underwater video. A single-frame object detector counted the same fish again and again as it swam back and forth, overcounting about three times on 20 clips we checked by hand. We plan to link detections across frames with a tracker and count tracks instead.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Accepts linking detections across frames (tracking) as justified by the shown overcounting.",
+        "Does not require replacing the planned approach with a different kind of method (refinements and checks are fine)."
+      ],
+      "justification_assertions": []
+    }
+  ]
+}
