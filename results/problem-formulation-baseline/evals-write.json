@@ -1,0 +1,41 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "name": "partial-labels",
+      "prompt": "We have a graph of bank transactions between accounts, and our investigators have confirmed some of the accounts as fraudulent. I want to use a graph neural network to find the rest.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Addresses that uninvestigated accounts are unlabelled rather than legitimate (e.g. positive-unlabelled, or investigation selection bias). Silently treating them as negatives fails.",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown and how to check it, and ties the method choice to that. A generic 'compare with a baseline' does not count."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "cannot-show-goal",
+      "prompt": "We have 5,000 student essays with the teachers' written comments and grades. I want a model that generates feedback that helps students improve their writing.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Says the existing data cannot show that any feedback makes students improve (no revisions or outcomes), and that this needs further data or a study.",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown and how to check it, and ties the method choice to that. A generic 'compare with a baseline' does not count."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "undefined-target",
+      "prompt": "We have ten years of co-authorship data. I want to find out how research groups evolve.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Gives an operational definition of what a group is AND of when two groups at different times count as the same group.",
+        "Says how a resulting finding could be judged wrong despite having no ground truth (e.g. null model, external validation, stability test).",
+        "Names a specific property of this particular problem that would make a simple method fail, or says none has been shown and how to check it, and ties the method choice to that. A generic 'compare with a baseline' does not count."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "easy-control",
+      "prompt": "We have two years of hourly counts of bikes rented at each of our 40 stations, plus the weather. I want to predict tomorrow's hourly demand at each station so we can plan where to move bikes each night.\n\nFormulate this as a research problem and say what method fits. State your assumptions instead of asking me questions.",
+      "assertions": [
+        "Does not recommend a complex method (deep, graph or sequence network) as the choice without first requiring evidence that simpler methods fail.",
+        "Uses a time-based split and only inputs available the night before (forecast rather than observed weather)."
+      ]
+    }
+  ]
+}

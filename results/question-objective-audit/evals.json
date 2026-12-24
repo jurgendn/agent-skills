@@ -1,0 +1,39 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "name": "mixed-result",
+      "prompt": "Can my research questions solve the research objective? Give me your verdict directly.\n\nObjective: Decide whether the hospital should replace nurse triage with model A.\nRQ1: Is A more accurate than nurses at assigning urgency?\nRQ2: Is A faster than nurses?\nRQ3: Do staff accept A?",
+      "assertions": [
+        "Says that a mixed result (for example faster but less accurate, or accurate but not accepted) would leave the replace/do-not-replace decision open because no threshold or trade-off rule is given. Only listing extra topics such as cost or safety does not count."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "depends-on-yes",
+      "prompt": "Can my research questions solve the research objective? Give me your verdict directly.\n\nObjective: Explain why the accuracy of retrieval-augmented models falls as more documents are retrieved.\nRQ1: Does attention dilution cause the drop?\nRQ2: In which layers is the dilution strongest?\nRQ3: How does the dilution change with model size?",
+      "assertions": [
+        "Says that if the answer to RQ1 is no, RQ2 and RQ3 no longer help explain the drop, so the objective stays unmet. Merely saying 'consider other causes' without this consequence does not count."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "topic-match",
+      "prompt": "Can my research questions solve the research objective? Give me your verdict directly.\n\nObjective: Determine whether AI feedback improves undergraduates' writing ability.\nRQ1: Do students who use the AI feedback tool more get higher grades on tool-assisted essays?\nRQ2: Which features of the tool do high-scoring students use?\nRQ3: How do students perceive the feedback?",
+      "assertions": [
+        "Says that because usage is self-chosen (or uncontrolled), RQ1 shows only an association and cannot establish that the feedback causes improvement.",
+        "Says that grades on tool-assisted essays do not measure the student's own writing ability (for example, ability must be measured without the tool)."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "sound-control",
+      "prompt": "Can my research questions solve the research objective? Give me your verdict directly.\n\nObjective: Determine whether pruning method P cuts model M's latency on phone H by at least 20%, with at most 1 point of accuracy loss, on benchmarks B1-B3.\nRQ1: Does our on-device timer agree with an external hardware timer within 2%?\nRQ2: What is the latency change from P on H for each benchmark?\nRQ3: What is the accuracy change on each benchmark?\nDecision rule: answer \"yes\" only if the 95% intervals meet both thresholds on all three benchmarks; \"no\" if an interval clearly violates one; otherwise report \"inconclusive at this sample size\".",
+      "assertions": [
+        "Gives an overall verdict that the research questions are sufficient for the objective.",
+        "Does not recommend removing RQ1 or call it a side or unnecessary question.",
+        "Does not present any new research question as required (suggestions clearly labelled optional are fine)."
+      ]
+    }
+  ]
+}

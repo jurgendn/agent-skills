@@ -284,6 +284,12 @@
       "description": "Socratically build the motivation case for filling a research gap \u2014 consequence, beneficiary, blocker, timeliness, payoff \u2014 ending in a motivation verdict plus solution desiderata, without proposing the method."
     },
     {
+      "name": "problem-formulation",
+      "path": "skills/research-discovery/problem-formulation",
+      "category": "research-discovery",
+      "description": "Turn data and a goal into a precise research problem, name the difficulty that defeats a simple method, give the check that could show the simple method is enough, and justify the method against the formulation."
+    },
+    {
       "name": "pytorch-training-recipe",
       "path": "skills/research-engineering/pytorch-training-recipe",
       "category": "research-engineering",

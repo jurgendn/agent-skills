@@ -70,6 +70,7 @@ Every skill lives at `skills/<category>/<skill>/`, which the CLI discovers by de
 - `research-discovery/gap-finder` — find gaps worth solving in one paper or across a field, check they are not already closed, and run a weekly lemma autopsy that weakens one hypothesis before consulting the authors' discussion.
 - `research-discovery/gap-motivation-builder` — Socratically build the motivation case for filling a found gap (consequence, beneficiary, blocker, timeliness, payoff), deliver a motivation verdict, and derive the desiderata any solution must satisfy — without proposing the method.
 - `research-discovery/paper-idea-and-scope-brainstormer` — brainstorm a research idea and scope what a new paper should cover.
+- `research-discovery/problem-formulation` — turn data and a goal into a precise research problem, name the difficulty a simple method would fail on, and justify each part of the method against it (or say the simple method is enough).
 - `research-discovery/research-idea-stress-test` — stress-test novelty, assumptions, confounders, and cheap decisive experiments.
 
 ### Research evidence
