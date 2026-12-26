@@ -209,7 +209,7 @@
       "name": "apply-sop-writer",
       "path": "skills/academic-career/apply-sop-writer",
       "category": "academic-career",
-      "description": "Write, review, score, and iterate Statements of Purpose and PhD application essays against the programme's declared theme."
+      "description": "Write and review Statements of Purpose and letters of motivation, deciding which from the official prompt and checking the programme's declared theme."
     },
     {
       "name": "artifact-release-packager",

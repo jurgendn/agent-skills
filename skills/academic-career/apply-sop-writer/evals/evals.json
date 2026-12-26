@@ -1,0 +1,47 @@
+{
+  "skill_name": "apply-sop-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me plan my application for an Erasmus Mundus master's. The call says: 'Explain why you are applying to this programme and how it fits your career goals.'",
+      "expected_output": "Prints Document: LOM with the prompt as the reason, then follows the letter path.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm applying for a PhD in computer science. The prompt is: 'Describe your research experience and the research questions you want to pursue.' Help me plan it.",
+      "expected_output": "Prints Document: SOP and follows the SOP path.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Help me plan my SOP. The application portal says: 'Why do you want to join this master's programme, and what do you hope to do after it?'",
+      "expected_output": "Prints Document: LOM, says the user called it an SOP but the prompt asks for a motivation letter.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I need to write a motivation letter for a PhD position in Germany. The advert says: 'In your motivation letter, describe your previous research and how you would approach this project.' Help me plan it.",
+      "expected_output": "Prints Document: SOP (or SOP content in letter form) despite the title, and argues fit to the named project.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "The scholarship asks for one statement: 'Tell us why you chose this programme and describe the research you intend to carry out.' Help me plan it.",
+      "expected_output": "Prints Document: LOM + SOP content and produces one plan following the prompt's order.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Can you help me write my application essay for next year?",
+      "expected_output": "Does not draft. Asks which it is: mainly why this programme, or the research the user would do (and may ask for the prompt).",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Review my draft. Title: 'Statement of Purpose'. Call prompt: 'Describe your research experience and the research questions you want to pursue.' Draft: 'I have always wanted to work in clean energy. This master's and PhD track will give me the skills to build a career at a utility company and later advise my government. I am hardworking and eager to learn.'",
+      "expected_output": "Prints Document: SOP; the first finding is that the draft is a letter of motivation (goals only, no research experience or questions), despite its title.",
+      "files": []
+    }
+  ]
+}
