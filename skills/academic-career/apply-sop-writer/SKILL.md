@@ -1,43 +1,77 @@
 ---
 name: apply-sop-writer
 description: >-
-  Write, review, score, improve, or iterate on Statements of Purpose and PhD application essays for research programs. Use this skill whenever the user is applying to PhD programs, research internships, fellowships, or graduate programs and asks for SOP strategy, essay structure, research fit, faculty alignment, motivation framing, draft critique, or revision help. Every review and plan checks the statement against the programme's declared theme, specialisation, or track before faculty fit, searching the web for the live official programme page when the target is not already known. This skill is especially relevant for research-focused applications where the essay must connect prior work, future research direction, and program fit.
+  Write, review, score, or revise a Statement of Purpose (SOP) or a letter of motivation (LOM, motivation letter) for PhD, research or taught master's, Erasmus Mundus, scholarship, fellowship, and research internship applications. Use whenever the user asks for an SOP, motivation letter, or application essay: strategy, structure, programme or research fit, faculty alignment, draft critique, or revision. It first decides which of the two documents is being written, from the official prompt rather than the title, then follows that path. Every review and plan checks the draft against the programme's declared theme, specialisation, or track, searching the web for the live official programme page when the target is not already known.
 ---
 
-# SOP Writer
+# SOP and Letter of Motivation Writer
 
-A strong Statement of Purpose is not a life story or a generic motivation essay. It is an argument that the applicant is prepared to do research, knows what questions they want to pursue, and fits the program's intellectual environment.
+Two documents, built mostly from the same facts:
+
+- A **Statement of Purpose** argues that the applicant is ready to do research and says what they would work on.
+- A **letter of motivation** argues why this programme is the right next step for this applicant, and why the applicant suits it.
+
+Decide which one is being written before anything else.
 
 ## Use this when
 
-- The user is applying to PhD programs, research masters programs, fellowships, or research internships.
-- The user asks for SOP structure, draft review, scoring, revision, or school-specific tailoring.
-- The user needs to connect research experience to future research goals.
-- The user wants to discuss faculty fit, program fit, or application narrative.
+- The user is applying to a PhD, research or taught master's, Erasmus Mundus, scholarship, fellowship, or research internship and needs an SOP, motivation letter, or application essay.
+- The user asks for structure, draft review, scoring, revision, or tailoring to a school.
+- The user wants to discuss faculty fit, programme fit, or application narrative.
 
 ## Do not use this when
 
 - The user is writing a research paper. Use paper-writing skills instead.
 - The user needs a CV/resume rewrite without an essay narrative.
-- The user wants generic motivational prose without research positioning.
+- It is a cover letter for a non-academic job. Advertised PhD positions are in scope.
 
 ## Workflow
+
+### 0. Decide which document this is
+
+Do this first, for planning, drafting, and review alike. Draft and judge nothing until it is settled.
+
+| What you have | What to do |
+|---|---|
+| The official prompt | Go by what it asks, whatever the title says |
+| No prompt, but a programme name or link | Search for the current call and read its prompt |
+| No prompt available, user named a type ("motivation letter", "SOP") | Use that type, mark it **provisional**, and ask for the prompt |
+| Still unclear | Ask one question: "Is this mainly about why this programme, or about the research you would do?" Then stop until answered |
+
+How to read a prompt:
+
+- **SOP:** asks for research experience, research questions or interests, methods, what the applicant would investigate.
+- **LOM:** asks why this programme, the applicant's motivation, goals, background, what they expect from it and bring to it.
+- **Both:** load both path files, follow the prompt's own order, and write **one** document.
+- **A separate personal or background statement** (life experience, obstacles, diversity): neither path fits. Say so, use the prompt as the outline, and apply the shared rules below.
+
+Then print the decision at the top of the answer, so the user can correct it:
+
+```
+Document: SOP | LOM | LOM + SOP content | other   (add "provisional" if no prompt was read)
+Because: <what the prompt asks, or what else decided it>
+```
+
+- If the user's word for it disagrees with the prompt, say so ("You called this an SOP, but the prompt asks for a motivation letter"). If the user then states which they want, follow the user.
+- When reviewing, the prompt picks the path, not the draft's title or content. A draft of the wrong kind is the **first finding**. Name both kinds in that finding ("This is a letter of motivation, not an SOP") before listing what is missing; calling it incomplete is not enough.
+
+Then read the matching file and follow it: `references/sop-path.md` or `references/lom-path.md`.
 
 ### 1. Extract the application context
 
 Identify:
 
 - target program and degree
-- research area
-- faculty or labs of interest
-- prior research experience
+- field or research area
+- faculty or labs of interest, if any
+- prior study, work, and research experience
 - technical preparation
-- long-term research direction
+- long-term goal or research direction
 - constraints: word limit, prompt, deadline, country/program norms
 
-If the user has not provided the prompt or word limit, ask for it or make assumptions explicit.
+If the prompt or word limit is still missing after step 0, ask for it or make assumptions explicit.
 
-**The prompt defines the document — its name does not.** "Statement of purpose," "motivation letter," and "personal statement" are used inconsistently and overlap heavily, so do not infer requirements from the label. `references/statement-conventions-by-system.md` covers what genuinely varies: whether the application targets a **named project or position** (much of Europe, MSCA/EURAXESS, UK studentships, Australian projects — argue fit to *that* project) or a **department or cohort** (typical US admissions — argue direction and fit to several possible advisors); whether a separate research proposal carries the research content; and the extra scored dimension that mission-driven scholarships attach to post-degree plans.
+**The prompt defines the document — its name does not.** `references/statement-conventions-by-system.md` covers what genuinely varies: whether the application targets a **named project or position** (much of Europe, MSCA/EURAXESS, UK studentships, Australian projects — argue fit to *that* project) or a **department or cohort** (typical US admissions — argue direction and fit to several possible advisors); whether a separate research proposal carries the research content; and the extra scored dimension that mission-driven scholarships attach to post-degree plans.
 
 That file flags its own register claims — how personal or narrative a statement should be — as **weakly sourced**. Do not assert them as national rules. Read the prompt's own verbs and answer the question actually asked.
 
@@ -58,17 +92,9 @@ highest-leverage parts (title / abstract / opening / conclusion), word-level
 discipline (kill "unique"/"I believe", avoid negativity bias), and the resubmission
 mindset. Grounded in Knapen et al. (2025), arXiv:2504.01645.
 
-### 2. Build the research narrative
+### 2. Build the narrative
 
-A strong SOP usually answers:
-
-1. What research problem or area motivates the applicant?
-2. What experiences prepared them to work on it?
-3. What did they actually do, not just participate in?
-4. What questions do they want to pursue next?
-5. Why is this program/lab a good environment for that direction?
-
-Prefer concrete research details over broad passion claims.
+Use the questions and structure in the path file chosen in step 0. Prefer concrete details over broad passion claims.
 
 ### 3. Evaluate fit and specificity
 
@@ -95,24 +121,13 @@ Where the target declares no theme, record `no declared theme — N/A` with the 
 - **Tie each one to a need the applicant has.** "Your compulsory semester at [partner] gives me [specific capability my next question needs]" does work; naming the differentiator alone does not.
 - **Match "what after" to the intended graduate.** Where the programme declares whom it aims to produce, the post-degree plan should be legible against that profile — without changing the applicant's real goal. Facts fixed, weights vary: where the goal and the profile genuinely diverge, flag it and route to `apply-program-fit-mapper` rather than rewording the goal.
 
-Then, for each target program, check:
-
-- named faculty/labs are genuinely relevant
-- fit is intellectual, not just prestige-based
-- proposed interests are specific but not too narrow
-- the applicant does not overpromise a fixed dissertation topic
-- prior experience supports the claimed direction
+Then run the fit checks in the path file.
 
 ### 4. Revise for admissions readers
 
-Improve:
+Improve the transitions (show progression between experiences), the contribution clarity (what the applicant personally did), and the fit paragraph (programme-specific and evidence-based). The path file covers the opening, the forward-looking part, and the close.
 
-- opening: research problem or trajectory, not cliché origin story
-- transitions: show progression between experiences
-- contribution clarity: what the applicant personally did
-- future direction: questions, methods, or domains
-- fit paragraph: program-specific and evidence-based
-- ending: concise forward-looking close
+**When reviewing a draft, check its main claims against its own evidence** ("I am prepared for this research", "this programme is the next step"). Mark each supported, only asserted, or missing, and give the smallest fix under weaknesses. If a main claim is weak and the `argument-audit` skill is available, offer to go through that claim with it. Start it only if the user says yes, since it questions one step at a time.
 
 Avoid inflated language, generic praise, and unsupported claims of passion. One
 specific source of inflated language deserves naming: **vocabulary drilled for IELTS
@@ -129,54 +144,17 @@ apply them as hypotheses about a draft, not as rules a committee enforces.
 
 ## Output formats
 
-For draft review:
+Start with the step 0 lines, then use the path file's review or plan template. Every review and plan includes the section below.
+
+- **LOM + SOP content:** one document in the prompt's order, using the LOM template plus the SOP template's research sections.
+- **Other:** the prompt's questions as headings, plus this section.
+- **Any path:** if the call asks for an actual letter, add the salutation, the addressee it names, and a signature.
+
 
 ```markdown
-# SOP Review
-
-## Overall assessment
-
 ## Declared-theme fit
 <!-- Theme in the programme's own words + source page and date checked, or "no declared theme — N/A".
      Verdict: core / adjacent, bridged / stretch / outside scope.
-     Quote the draft's bridging sentence and state whether it survives the swap test. -->
-
-## Research narrative
-
-## Strengths
-
-## Weaknesses / risks
-
-## Program-fit issues
-<!-- include brochure-echo sentences and differentiators with no backing page -->
-
-## Revision plan
-
-## Line-level notes
+     Review: quote the draft's bridging sentence and state whether it survives the swap test.
+     Plan: state the bridge the draft must earn. -->
 ```
-
-For planning:
-
-```markdown
-# SOP Plan
-
-## Declared-theme fit
-<!-- Same contract as the review format: theme in the programme's own words, source page and
-     date checked (or "no declared theme — N/A"), verdict, and the bridge the draft must earn. -->
-
-## Core research identity
-
-## Experiences to emphasize
-
-## Future research direction
-
-## Program/faculty fit
-
-## Suggested structure
-
-## Details to gather
-```
-
-## Quality bar
-
-A good SOP should make an admissions reader believe the applicant can become a productive researcher in that program, not merely that they are hardworking or enthusiastic.
