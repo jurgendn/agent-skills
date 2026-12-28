@@ -33,6 +33,7 @@ The programme's limit always wins. Without one:
 
 - German universities: about 500–800 words (MyGermanUniversity, a commercial study database).
 - General study applications: one to two pages (LMU Jobline).
+- One official German example: TUM says its statement of purpose, which asks motivation-letter questions, "should generally be no longer than one page" ([TUM style guide](https://www.tum.de/en/studies/application/application-info-portal/document-requirements/tum-style-guide), accessed 2026-12-28). This is TUM's rule, not Germany's.
 
 State which default was used. Do not present either as a rule for other countries or programmes.
 

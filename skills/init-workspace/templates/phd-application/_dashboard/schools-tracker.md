@@ -1,44 +1,33 @@
 # Schools Tracker
 
-The master clock for this cycle. Keep one note per school in `fit-notes/` (or add frontmatter to a per-school note) and let Dataview roll them up here, or maintain the table by hand. Requires the Obsidian **Dataview** plugin for the queries.
+The master clock for this cycle. It reads the frontmatter of `fit-notes/` (see `AGENTS.md`), so edit a fit note, never this page. Requires the Obsidian **Dataview** plugin.
 
-## Manual tracker
+## All targets
 
-Sort by deadline. Status: `researching` → `drafting` → `ready` → `submitted`.
-
-| School | Program | Deadline | Fit | SOP | Letters | Status |
-|---|---|---|---|---|---|---|
-| | | | | | | |
-
-## Dataview (if you put frontmatter on `fit-notes/fit-{school}.md`)
-
-Expected frontmatter per fit note:
-
-```yaml
----
-school: MIT
-program: EECS PhD
-deadline: 2026-12-15
-fit_score: high          # high | medium | low
-sop_status: drafting     # researching | drafting | ready | submitted
-letters_status: 1/3
-status: drafting
----
-```
+Targets with no deadline yet have an empty Deadline cell: find the date.
 
 ```dataview
-TABLE WITHOUT ID school AS School, program AS Program, deadline AS Deadline, fit_score AS Fit, sop_status AS SOP, letters_status AS Letters, status AS Status
+TABLE WITHOUT ID file.link AS Target, degree AS Degree, deadline AS Deadline, funding_deadline AS Funding, theme AS Theme, statement AS Statement, letters AS Letters, status AS Status
 FROM "fit-notes"
-WHERE deadline
-SORT date(deadline) ASC
+WHERE school
+SORT deadline ASC
 ```
 
-## Upcoming deadlines (next to act on)
+## Next to submit
 
 ```dataview
-LIST WITHOUT ID school + " — " + deadline
+TABLE WITHOUT ID file.link AS Target, deadline AS Deadline, status AS Status
 FROM "fit-notes"
-WHERE deadline AND status != "submitted"
-SORT date(deadline) ASC
+WHERE deadline AND (status = "researching" OR status = "drafting" OR status = "ready")
+SORT deadline ASC
 LIMIT 5
+```
+
+## Funding deadlines
+
+```dataview
+TABLE WITHOUT ID file.link AS Target, funding_deadline AS Funding, status AS Status
+FROM "fit-notes"
+WHERE funding_deadline AND status != "dropped" AND status != "rejected"
+SORT funding_deadline ASC
 ```

@@ -1,21 +1,28 @@
-# AGENTS.md — PhD Application: <CYCLE / YEAR>
+# AGENTS.md — Graduate Application: <CYCLE / YEAR>
 
-Orientation for any agent operating on this PhD/research-application vault. This file is the map and the rules; the application craft lives in the installed `apply-*` skills this file routes to. The vault tracks one application cycle across many schools.
+Orientation for any agent operating on this PhD or Master's application vault. This file is the map and the rules; the application craft lives in the installed `apply-*` skills this file routes to. The vault tracks one application cycle across many programmes.
+
+## This cycle
+
+- **Degree level:** <PhD | research Master's | taught Master's | mixed>
+- **Separate funding applications:** <none | names>
+
+If either is still a placeholder, ask the user before planning. Each target's own degree level is recorded in its fit note and wins over this line.
 
 ## Operating contract
 
 Read this before doing any work in this vault. Where a rule here conflicts with your own default behavior, this file wins, so the vault behaves the same across agents instead of varying with each one's defaults.
 
-- **This is application-writing work, not coding.** Produce profile notes, CV, SOPs, fit notes, and emails. Do **not** write code.
+- **This is application-writing work, not coding.** Produce profile notes, CV, statements (SOP or letter of motivation), fit notes, and emails. Do **not** write code.
 - **Every claim is grounded — never fabricate.** Facts about your record (papers, grades, roles) come from `profile/`; facts about a professor or program (recent work, lab direction) must cite a real, checkable source. Do not invent a publication, a professor's interest, or a program detail — a fabricated fit claim is worse than a missing one.
 - **Ground from the source, not from memory.** When a claim needs backing, open the note, file, or URL and read it — don't answer from recall because a fact "seems well known." If the source isn't in front of you, fetch it or mark the claim unverified.
-- **Mark uncertainty honestly.** If a fit angle or a professor's current focus is inferred rather than confirmed, flag it as tentative in `fit-notes/` rather than asserting it in an SOP or email.
+- **Mark uncertainty honestly.** If a fit angle or a professor's current focus is inferred rather than confirmed, flag it as tentative in `fit-notes/` rather than asserting it in a statement or email.
 - **Report what you actually did, not what you intended.** Before marking a step, section, or check done, point to the artifact or source that shows it. If a step was skipped or a result is unverified, say so plainly — never present intended, plausible, or in-progress work as completed.
-- **Check inputs before running a skill; ask for what's missing.** Each skill draws from specific folders (see *Routing*). `profile/` is the root source and must be populated first. Before running a skill, confirm its input folder(s) actually contain the needed documents; if a required input is empty or missing, **stop and ask the user to add it (or say where it lives) — do not proceed on an empty folder or fabricate the input.** (e.g. `apply-dossier-evaluator` needs a populated `profile/` plus the drafted `cv/` and `sop/` it is scoring.)
+- **Check inputs before running a skill; ask for what's missing.** Each skill draws from specific folders (see *Routing*). `profile/` is the root source and must be populated first. Before running a skill, confirm its input folder(s) actually contain the needed documents; if a required input is empty or missing, **stop and ask the user to add it (or say where it lives) — do not proceed on an empty folder or fabricate the input.** (e.g. an eligibility check with `apply-dossier-evaluator` needs only `profile/` and a named target, so run it early; scoring also uses whatever `cv/` and `sop/` drafts exist and marks the rest ungraded.)
 
 ## What this vault is
 
-A workspace for assembling and tracking a research-application package: a reusable profile, an academic CV, per-school fit notes and SOPs, outreach emails, recommender coordination, and a deadline tracker. It optimises for *reusing one strong profile across many schools* without losing track of per-school deadlines and tailoring.
+A workspace for assembling and tracking a graduate application package: a reusable profile, an academic CV, per-programme fit notes and statements, outreach emails, recommender coordination, and a deadline tracker. It optimises for *reusing one strong profile across many programmes* without losing track of per-programme deadlines and tailoring.
 
 ## Layout
 
@@ -23,53 +30,80 @@ A workspace for assembling and tracking a research-application package: a reusab
 profile/          # raw inputs: CV/resume, transcripts, research statements,
                   # project writeups, publication list, GitHub summary
 cv/               # academic CV drafts (the polished artifact)
-sop/              # per-school SOP drafts
-fit-notes/        # per-school / per-professor fit evidence
+sop/              # per-programme statements: SOP, letter of motivation, proposal
+fit-notes/        # one note per programme: theme, fit, deadline, status, interview prep
 emails/           # cold emails and follow-ups to professors
 recommenders/     # recommender list, request emails, packets
-references/       # application-components-checklist, sop-structure
-_dashboard/       # schools-tracker (deadlines + per-school status)
+references/       # application-components-checklist
+_dashboard/       # schools-tracker (read from fit-note frontmatter)
 ```
 
 ## Filename conventions
 
 ```text
-sop/          sop-{school}.md            # sop-mit.md
-fit-notes/    fit-{school}.md            # fit-mit.md
-emails/       email-{prof}-{school}.md   # email-jordan-mit.md
-recommenders/ rec-{name}.md             # rec-smith.md
+sop/          sop-{school}-{program}.md   # sop-mit-eecs-phd.md
+              lom-{school}-{program}.md   # lom-tudelft-cs-msc.md (also for lom+sop)
+              proposal-{school}-{program}.md
+fit-notes/    fit-{school}-{program}.md   # fit-tudelft-cs-msc.md
+emails/       email-{prof}-{school}.md    # email-jordan-mit.md
+recommenders/ rec-{name}.md               # rec-smith.md
 ```
 
-Use a short stable slug per school (`mit`, `cmu`, `ethz`) and reuse it across all folders so a school's materials sort together.
+A statement marked `other` is named for what the call names it, e.g. `personal-{school}-{program}.md`. Use short stable slugs and reuse the same `{school}-{program}` pair across folders, so two programmes at one university never share a file. For a joint or consortium programme, the consortium is the `{school}`.
+
+## Fit-note frontmatter
+
+Every fit note starts with this block; `_dashboard/schools-tracker.md` is built from it and nothing else. Leave a value empty when unknown, never guess it.
+
+```yaml
+---
+school: TU Delft
+program: Computer Science
+degree: taught-msc        # phd | research-msc | taught-msc
+deadline:                 # YYYY-MM-DD
+funding_deadline:         # YYYY-MM-DD, only for a separate funding application
+theme: unchecked          # core | adjacent | stretch | outside | none-declared | link-needed | unchecked
+statement:                # sop | lom | lom+sop | other, as apply-sop-writer decides
+letters: 0/2              # received / required by the call
+status: researching       # researching | drafting | ready | submitted | interview | offer | rejected | dropped
+call_url:
+checked:                  # YYYY-MM-DD the call was last read
+---
+```
+
+`link-needed` means the official page was not found; `unchecked` means nobody has looked. Only a theme the programme declares can justify `outside` or dropping a target; an inferred one is at worst `stretch`.
 
 ## Routing
 
-| Folder | Skill to use |
+| Need | Skill to use |
 |---|---|
-| `profile/` | `apply-profile-reader` — run this **first** to build the reusable structured profile |
-| `cv/` | `apply-cv-builder` |
-| `fit-notes/` | `apply-program-fit-mapper`, `apply-research-direction-mapper` |
-| `sop/` | `apply-sop-writer`; then `professor-critic` for a reader's-eye verdict (reader: "admissions reader skimming 200 SOPs"; bar: shortlist/discard) |
-| `emails/` | `apply-cold-email-drafter`; then `professor-critic` before sending (reader: "busy PI triaging a full inbox"; bar: reply/delete) |
+| `profile/` | `apply-profile-reader`, run **first** to build the reusable profile |
+| `cv/` | `apply-cv-reviewer` to diagnose an existing CV; `apply-cv-builder` to build or revise |
+| Programme theme and profile, in `fit-notes/` | `apply-program-theme-extractor` |
+| Fit, in `fit-notes/` | `apply-program-fit-mapper`; `apply-research-direction-mapper` where a supervisor or faculty member matters |
+| `sop/` | `apply-sop-writer` (it decides SOP or letter of motivation from the official prompt); `research-proposal-writer` for a research proposal; then `professor-critic` (reader: this programme's admissions reader; bar: shortlist/discard) |
+| `emails/` | `apply-cold-email-drafter`, only where pre-application contact is expected; then `professor-critic` (reader: "busy PI triaging a full inbox"; bar: reply/delete) |
 | `recommenders/` | `apply-recommendation-letter-strategist` |
-| pre-submission (coherence) | `apply-package-auditor` |
-| scoring / scholarship / eligibility | `apply-dossier-evaluator` |
-| feeling stuck | `apply-motivation-keeper` |
+| Before submission (coherence) | `apply-package-auditor` |
+| Scoring, scholarship fit, eligibility | `apply-dossier-evaluator` |
+| Interview or supervisor call, under `## Interview` in the fit note | `apply-interview-prep` |
+| Feeling stuck | `apply-motivation-keeper` |
 
-Use `flow-phd-application` to orchestrate the whole sequence (profile → CV → fit → SOP → recommenders → outreach → audit) when unsure what comes next.
+Use `flow-phd-application` to orchestrate the whole sequence when unsure what comes next; its stages apply to Master's applications too, skipping those a programme does not use.
 
 ## Default actions
 
-- **Starting the cycle:** run `apply-profile-reader` over `profile/` to produce the reusable profile; everything else draws from it.
-- **Adding a school:** create its row in `_dashboard/schools-tracker.md`, then `fit-notes/fit-{school}.md` (`apply-program-fit-mapper`), then `sop/sop-{school}.md` (`apply-sop-writer`) tailored to that fit.
-- **Before any submission:** run `apply-package-auditor` across the school's materials for coherence and missing evidence; only then mark it ready.
-- **Scoring or scholarships:** when you want a graded scorecard, an eligibility verdict (e.g. a 4-year BSc against a master's-required EU PhD), or scholarship mission fit (VEF/DAAD/Fulbright/Erasmus/MSCA), run `apply-dossier-evaluator`. Verify every cutoff, length limit, and deadline against the live official call.
+- **Starting the cycle:** run `apply-profile-reader` over `profile/`; everything else draws from it.
+- **Adding a programme:** create `fit-notes/fit-{school}-{program}.md` with the frontmatter above; record the theme and programme profile there (`apply-program-theme-extractor`); check eligibility if there is any doubt; then map fit; then write the statement.
+- **Before any submission:** run `apply-package-auditor` across that programme's materials; only then set `status: ready`.
+- **Any status change:** update the fit note's frontmatter. A target you give up gets `status: dropped`, not deletion.
 
 ## Rules
 
-- **One profile, many tailorings.** Don't rewrite your story per school; reuse the profile and adjust the *fit* and emphasis. Inconsistent claims across SOPs are a red flag — `apply-package-auditor` checks for this.
-- **Every fit claim is evidenced.** A "fit" with a professor must cite specific recent work/lab direction (`apply-research-direction-mapper`), not a vague topic match.
-- **Deadlines are the master clock.** Keep `_dashboard/schools-tracker.md` current; prioritise by deadline, not by enthusiasm.
+- **One profile, many tailorings.** Don't rewrite your story per programme; reuse the profile and adjust fit and emphasis. Inconsistent claims across statements are a red flag.
+- **Every fit claim is evidenced.** A research supervisor or faculty fit cites specific recent work; a taught programme's fit cites its curriculum, tracks or thesis options on the official page. A topic match alone is neither.
+- **The official call defines the requirements.** Documents, letter count, length limits and deadlines come from the live call, not from the checklist or memory.
+- **Deadlines are the master clock.** Prioritise by deadline, not by enthusiasm.
 - **Recommenders need lead time.** Track ask/sent/received per recommender in `recommenders/`; chase early, not the week before.
 
 ## Obsidian formatting rules

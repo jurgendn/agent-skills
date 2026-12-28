@@ -46,7 +46,7 @@ these still gets scaffolded.
 | `learn-a-topic` | Breadth-first onboarding into an unfamiliar area | `flow-learn-new-topic` |
 | `ielts` | IELTS Writing practice loop (attempts → feedback → progress) | `ielts-learning-planner` |
 | `paper` | One research paper, idea → submission → artifact | `flow-paper-lifecycle` |
-| `phd-application` | A full PhD/research application cycle | `flow-phd-application` |
+| `phd-application` | A PhD or Master's application cycle | `flow-phd-application` |
 | `research-notebook` | Ongoing research questions, ideas, evidence, decisions, and synthesis | `whiteboard-peer` |
 | `study-notes` | Per-session study loop: capture → expand → drill, two folders | `professor-mentor-technical-teaching` |
 | `talk` | A talk/presentation, narrative → slides | `research-talk-planner` |
@@ -128,7 +128,9 @@ questions — a handful, not an interview:
    track, a non-research proof project, a multi-paper application cycle — this
    is what decides *use as-is* vs *adapt* vs *bespoke* below. If the answer is
    "nothing, it's a standard X," that's a valid answer and keeps the template
-   as-is.
+   as-is. For an application vault, also ask here the degree level (PhD,
+   research Master's, taught Master's, or mixed) and whether any funding needs
+   a separate application.
 
 Keep this to one round. If the original request already supplies an answer,
 include the understood value in the batch instead of asking for it from scratch.
@@ -156,7 +158,7 @@ user answers, the scaffold should land in that same turn.
      so an adapted vault that keeps either reference must keep `agents/`, and one
      that drops `agents/` must fold those mechanics into the reference instead of
      leaving it pointing at a file the vault does not have.
-   - **Bespoke** — none of the seven fit. Synthesize a scaffold *for this vault
+   - **Bespoke** — none of the eight fit. Synthesize a scaffold *for this vault
      only* (never write into this repo's `templates/`) that follows the same
      shape as the others: a folder tree sized to the actual answers, a full
      `AGENTS.md` with the same required sections (title, Operating contract,
@@ -171,7 +173,7 @@ user answers, the scaffold should land in that same turn.
      like the full-pipeline templates do. Skip a
      `_dashboard/` or `references/` unless the answers clearly call for one;
      a bespoke scaffold should be as lean as the intake justifies, not a
-     eighth heavy template.
+     ninth heavy template.
    If the intake still leaves real ambiguity between two types, ask which —
    don't guess.
 2. **Use the confirmed target directory.** The user's answer to intake item 2
@@ -206,7 +208,8 @@ user answers, the scaffold should land in that same turn.
    never clobber an existing `CLAUDE.md`.)
 7. **Fill the one-line title.** Replace the project-title placeholder at the top
    of the `AGENTS.md` with the user's project name if they gave one; otherwise
-   leave the placeholder.
+   leave the placeholder. In a `phd-application` vault, also fill the two
+   *This cycle* lines from the intake.
 8. **Report.** List what was created, say which path was taken (as-is / adapt
    / bespoke) and why, and name the first skill to run (the table above, or —
    for bespoke — whichever existing skill(s) fit), so the user knows the next
@@ -250,7 +253,7 @@ or redesign the existing workspace.
 - The clarifying round is intentionally short — three questions, one batch, one
   turn — not a requirements interview. Its job is to route to *use as-is* /
   *adapt* / *bespoke* and fill the title and directory, not to extract a full
-  spec. Most requests that clearly name one of the seven types with no stated
+  spec. Most requests that clearly name one of the eight types with no stated
   differences still resolve to *use as-is* and stay as zero-customization as
   before.
 - The repo's `templates/` directory is never written to by a run of this
