@@ -55,6 +55,14 @@ Because: <what the prompt asks, or what else decided it>
 - If the user's word for it disagrees with the prompt, say so ("You called this an SOP, but the prompt asks for a motivation letter"). If the user then states which they want, follow the user.
 - When reviewing, the prompt picks the path, not the draft's title or content. A draft of the wrong kind is the **first finding**. Name both kinds in that finding ("This is a letter of motivation, not an SOP") before listing what is missing; calling it incomplete is not enough.
 
+**AI-use notice.** Some calls ban or restrict AI-written application text. When you read a call or programme page, look for such a rule, including on its application FAQ. If there is one, print one line with the rule in its own words, the consequence it states, and the link:
+
+```
+AI rule: "<the call's words>" (<consequence, if stated>) <URL>
+```
+
+It is a notice, not a gate: print it, then carry on with whatever the user asked, including drafting and rewriting. The risk is theirs to take. If no rule was found, add no line and do not claim AI use is allowed.
+
 Then read the matching file and follow it: `references/sop-path.md` or `references/lom-path.md`.
 
 ### 1. Extract the application context
@@ -126,6 +134,8 @@ Then run the fit checks in the path file.
 ### 4. Revise for admissions readers
 
 Improve the transitions (show progression between experiences), the contribution clarity (what the applicant personally did), and the fit paragraph (programme-specific and evidence-based). The path file covers the opening, the forward-looking part, and the close.
+
+**Do not assume how much the statement counts.** Programmes rarely publish a weight for it, and those that score it do so very differently. State a weight or score scale only when the target's own page gives one.
 
 **When reviewing a draft, check its main claims against its own evidence** ("I am prepared for this research", "this programme is the next step"). Mark each supported, only asserted, or missing, and give the smallest fix under weaknesses. If a main claim is weak and the `argument-audit` skill is available, offer to go through that claim with it. Start it only if the user says yes, since it questions one step at a time.
 
