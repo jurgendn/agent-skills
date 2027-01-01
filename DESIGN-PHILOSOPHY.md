@@ -413,8 +413,10 @@ proposed solution is answerable to the motivation rather than retrofitted onto
 it; proposing the method itself is out of scope by construction.
 
 **A proposal promises questions, not outcomes.** A research proposal is a
-forward-looking artifact with no results to defend, so it is judged entirely on
-plausibility and feasibility — which forces a register distinct from paper
+forward-looking artifact whose main results do not exist yet, so it is judged on
+plausibility and feasibility. EDA or a pilot may support that judgment, as
+exploratory material showing the work is worth doing, but is never the
+contribution or a test on the data that suggested the hypothesis. This forces a register distinct from paper
 prose. `research-proposal-writer` therefore requires objectives phrased as
 falsifiable questions or checkable deliverables where either answer is
 informative, and flags guaranteed results ("will outperform") as a proposal

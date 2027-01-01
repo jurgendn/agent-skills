@@ -18,6 +18,12 @@
       "prompt": "Here's my draft research plan. My supervisor said it feels vague but couldn't say why. It says things like 'we will explore the relationship between architecture and robustness' and 'we expect to significantly improve robustness benchmarks'. Can you refine it?",
       "expected_output": "Refine mode: runs the failure-mode checklist, reports a ranked diagnosis first (promised outcomes, 'we will explore' non-operations, missing milestones/fallbacks), then rewrites affected sections as questions/deliverables and concrete research operations without silently rewriting the rest.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write a next-paper proposal for my advisor. Question: do riders' trip patterns help predict who cancels a bike-share membership, beyond how often they ride? I did some EDA on last year's logs: 40% of people with under 5 rides cancelled, versus 6% of those with over 100. I also tried a quick model on the same logs and trip patterns added only 0.005 AUC, not clearly above zero. I have this year's logs, which I haven't touched.",
+      "expected_output": "Uses the EDA as brief support beside the claim it backs (ride count must be controlled for), labelled exploratory; discloses the 0.005 pilot result in the text; reserves this year's untouched logs for the test; does not become a results write-up, promise a gain, or invent further findings.",
+      "files": []
     }
   ]
 }
