@@ -9,7 +9,8 @@ description: >-
   will get there). Trigger on "refine my research proposal", "research plan for
   my PhD application", "proposal for my professor about the next paper", "what
   I'll work on for the next N years", "pitch my next project to my advisor",
-  "is my research plan convincing". NOT the SOP essay (apply-sop-writer), not
+  "is my research plan convincing", "I have some EDA or pilot results to support
+  my proposal". NOT the SOP essay (apply-sop-writer), not
   grading a finished draft against a named reader (professor-critic), not
   stress-testing the idea itself (research-idea-stress-test), and not building
   defense slides (deck-beamer-proposal-report).
@@ -17,7 +18,7 @@ description: >-
 
 # Research Proposal Writer
 
-A proposal is not a paper: there are no results to defend, so it is judged entirely on plausibility and feasibility. The register this forces is specific — you promise **questions and deliverables**, never outcomes. "We will determine whether X holds under Y, and either answer is publishable" is fundable; "we will improve SOTA by 3%" is a red flag, because nobody can promise a result they haven't produced.
+A proposal is not a paper: its main results do not exist yet, so it is judged on plausibility and feasibility. Early findings (EDA, a pilot) can support that judgment; they are not the contribution. The register this forces is specific — you promise **questions and deliverables**, never outcomes. "We will determine whether X holds under Y, and either answer is publishable" is fundable; "we will improve SOTA by 3%" is a red flag, because nobody can promise a result they haven't produced.
 
 Condensed source material (Heilmeier Catechism, SSRC, MIT Comm Lab, Peyton Jones, Ten Simple Rules) lives in `references/proposal-sources.md`. Consult it when drafting; the durable principles are baked into this file.
 
@@ -34,9 +35,11 @@ Condensed source material (Heilmeier Catechism, SSRC, MIT Comm Lab, Peyton Jones
 
 Ask once, together:
 
-1. **Mode** — PhD proposal (prospective supervisor/committee/fellowship, multi-year horizon) or next-paper pitch (current advisor, one paper cycle)?
-2. **Reader and constraints** — who reads it, page/word limit, any mandated sections (e.g., NSF Intellectual Merit / Broader Impacts; EU Excellence / Impact / Implementation). Treat program-specific limits and criteria wording as volatile: use what the user provides, and mark anything uncertain "verify against the live call" rather than asserting it.
-3. **What exists** — a draft to refine, rough notes, or just an idea?
+1. **Route** *(PhD mode)* — does this programme or position ask for a proposal at all, and in what form? Some want a short research plan, a fixed template or form, or none (common where the project is already defined). Look at the official page for the exact department and route; if you cannot open it, ask the user for it.
+2. **Mode** — PhD proposal (prospective supervisor/committee/fellowship, multi-year horizon) or next-paper pitch (current advisor, one paper cycle)?
+3. **Reader and constraints** — who reads it, page/word limit, any mandated sections (e.g., NSF Intellectual Merit / Broader Impacts; EU Excellence / Impact / Implementation). Treat program-specific limits and criteria wording as volatile: use what the user provides, and mark anything uncertain "verify against the live call" rather than asserting it.
+4. **What exists** — a draft to refine, rough notes, or just an idea?
+5. **Early evidence** — any EDA, pilot, or preliminary result? On which data, what did it show, and what was tried that did not work?
 
 **Precondition:** if the user cannot state the research question and why current approaches fail at it, stop — route to `gap-motivation-builder` and say why. A proposal written around an unmotivated gap wastes the polish.
 
@@ -67,10 +70,24 @@ Both modes fill the same skeleton, which maps onto the Heilmeier Catechism:
 
 Methodology (sections 3–5) is **an argument, not an agenda**: a list of tasks does not prove the tasks add up to the best attack on the problem. Say what you will actually *do* — the datasets, instruments, proofs, experiments, analysis techniques — and why that sequence answers the question. Most proposals fail because they leave the reviewer wondering what the applicant will actually do.
 
+## Preliminary evidence (both modes, when it exists)
+
+EDA or a pilot is supporting material: it shows the work is worth doing. It is optional, so never invent it or treat its absence as a flaw.
+
+- **Give each finding one job:** the problem is real, the data can answer the question, the approach is plausible, or a design choice is justified. Leave out findings with no job.
+- **Keep it small:** one to three findings, each beside the claim it supports (usually sections 1–3), not a tour of plots or a results section. Finished analysis is used the same way; do not turn the proposal into a results write-up.
+- **Label it exploratory:** give the data, sample size, and uncertainty where available, and disclose in the text any attempt that failed or points the other way.
+- **Do not test a hypothesis on the data that suggested it.** Name the fresh or held-out data that will test it, or state plainly that there is none and what that limits.
+- **Say what it leaves open,** so the reader sees why the proposed work is still needed.
+
 ## Mode calibration
 
 ### PhD mode (multi-year, prospective reader)
 
+- **The official format wins.** A required template, section list, or length replaces the skeleton above; fit the skeleton's answers into its headings. Requirements differ between departments of one university, so never carry a limit over from another. If no length is given, say so and suggest asking the department; do not invent one.
+- **Standard parts beyond the skeleton:** a specific working title, a reference list, and the prospective supervisor's name where the route expects one.
+- **Only when the call or project needs them:** a summary, ethics and approvals (human participants, personal or sensitive data), and costs or resources.
+- **AI-use rule:** if the call states one, show it to the user as a notice and continue; it is not a reason to refuse.
 - **Scope:** roughly 3–4 connected publishable units under one thesis question — a thread, not a list of disconnected projects and not one paper stretched over four years.
 - **Certainty gradient:** year 1 concrete (specific first study, named data/methods), later years directional (questions that depend on early findings). A plan equally detailed in year 4 as in year 1 reads as naive.
 - **It's a demonstration, not a contract:** committees fund the *person*; nobody holds you to the plan. What's being graded is whether you can pose an important question, know the field, and design a credible attack.
@@ -101,6 +118,8 @@ Run this on every draft (refine mode) and on your own output (draft mode):
 9. **Fit as flattery** (PhD mode). See calibration above.
 10. **No evaluation plan.** Every proposal carries a minimal + suggested comparison set (baselines/benchmarks or, for theory, the validity test). Route to `benchmark-and-baseline-selector` when this needs real design work.
 11. **Buried lede.** The three reviewer questions not answerable from the first page.
+12. **Misused early evidence** (if any). Findings with no job, exploratory results presented as confirmed, undisclosed failed attempts, or a hypothesis tested on the data that suggested it.
+13. **Official format ignored** (PhD mode). Missing required section, wrong template, or over the limit.
 
 ## Process
 

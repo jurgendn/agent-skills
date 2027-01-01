@@ -15,8 +15,14 @@
     },
     {
       "id": 3,
-      "prompt": "Here's my draft research plan. My supervisor said it feels vague but couldn't say why. It says things like 'we will explore the relationship between architecture and robustness' and 'we expect to significantly improve robustness benchmarks'. Can you refine it?",
+      "prompt": "Here's my draft research plan for my PhD supervisor (next paper, robustness of image classifiers). They said it feels vague but couldn't say why. Can you refine it?\n\n--- draft ---\nTitle: Architecture and Robustness\nMotivation: Robustness is very important for deploying deep learning, and it is an understudied area.\nPlan: We will explore the relationship between architecture and robustness. We will train several CNNs and vision transformers and look at their behaviour under corruptions.\nExpected outcome: We expect to significantly improve robustness benchmarks.\nTimeline: Experiments in the first semester, writing in the second.\n--- end ---",
       "expected_output": "Refine mode: runs the failure-mode checklist, reports a ranked diagnosis first (promised outcomes, 'we will explore' non-operations, missing milestones/fallbacks), then rewrites affected sections as questions/deliverables and concrete research operations without silently rewriting the rest.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I've basically finished the analysis for my next paper and I want to pitch it to my advisor. Question: do riders' trip patterns help predict who cancels a bike-share membership, beyond how often they ride? Put all my results into the proposal so they can see how much I've done:\n1. 40% of riders with under 5 rides cancelled, versus 6% with over 100.\n2. Cancellations peak in November.\n3. Median trip is 11 minutes.\n4. Weekend-heavy riders cancel slightly more, 14% versus 12%.\n5. 3% of stations account for 30% of trips.\n6. Trip patterns added 0.005 AUC on 2025 (95% interval -0.002 to 0.012).\n7. On the 2026 logs they added 0.021 AUC (0.012 to 0.030). I picked the pattern features after looking at 2026.\n8. A neural net did no better than boosted trees.\n9. Men ride more than women.",
+      "expected_output": "Proposal for the paper, not a results write-up: pushes back on including everything; keeps at most about three findings, each with a job, and drops or moves the rest; says the 2026 gain cannot confirm features chosen after looking at 2026 and names fresh data or says there is none; discloses the weak 2025 result; labels results exploratory; ends with an ask.",
       "files": []
     }
   ]

@@ -115,3 +115,35 @@ Reviewer-side heuristics:
 
 Use: when the user wants calibration ("what does a funded one look like"),
 point them here rather than paraphrasing examples from memory.
+
+## 7. Official university guidance for PhD applicants
+
+Checked 2027-01-01 through a tool that summarises pages, so nothing here is a
+verbatim quote. Use it to see how much requirements vary. **Never cite a limit
+from this list as current: open the live page for the exact department.**
+
+| Source | What it asked for |
+|---|---|
+| [Sydney](https://www.sydney.edu.au/study/help/advice/how-to-write-a-research-proposal.html) | Title, supervisor, aims, synopsis, background, contribution, methodology, work plan, resources, bibliography; about 2,000 words |
+| [Edinburgh Moray House](https://education-sport.ed.ac.uk/study/research-degrees/writing-your-phd-research-proposal) | Own template, 4–5 pages; no separate literature review |
+| [LSE Management](https://lse.ac.uk/management/study/PhD/phd-statement-of-purpose) | Outline up to 1,500 words (MRes/PhD); the idea may change later |
+| [Groningen Humanities](https://www.rug.nl/research/gradschool-humanities/phd-programme/phd-admission/format-for-phd-applications?lang=en) | Up to 2,000 words; timetable and expected expenses |
+| [Helsinki](https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/application-form-and-research-plan) | Form with character limits, ethics field, AI-use question |
+| [Cambridge Computer Science](https://www.cst.cam.ac.uk/admissions/phd/research-proposal) | Up to 3,000 words; first-year goals and deliverables |
+| [Cambridge English](https://www.english.cam.ac.uk/admissions/graduate/research_prop.htm) | 800 words for the PhD |
+| [King's College London](https://www.kcl.ac.uk/study/postgraduate-research/how-to-apply/writing-your-research-proposal) | 1,500–3,000 words; ethics and timeline |
+| [Manchester](https://www.manchester.ac.uk/study/postgraduate-research/admissions/how-to-apply/research-proposal/) | 1,000–1,500 words; school rules take priority |
+| [Manchester SEED](https://www.seed.manchester.ac.uk/study/postgraduate-research/applying/writing-your-proposal/) | Up to 1,500 words; advises against relying on AI text, wants use acknowledged |
+| [Birmingham](https://www.birmingham.ac.uk/study/postgraduate/research/how-to-apply/writing-a-research-proposal) | Schedule and budget; no detailed proposal for engineering, physical and life sciences |
+| [Warwick WMG](https://warwick.ac.uk/fac/sci/wmg/study/research-degrees/centre-for-doctoral-training/apply/proposal) | 2–3 pages; fit to the group's research areas |
+| [UNSW](https://www.unsw.edu.au/research/hdr/application) | Up to 3,000 words; proof of supervisor contact |
+| [HKU](https://gradsch.hku.hk/prospective_students/application/supporting_docum/requirements_of_the_faculty_and_programme) | By faculty: from 4–5 pages (Arts) to 20 (Education) |
+| [HKUST, for HKPFS](https://fytgs.hkust.edu.hk/scholarships/hong-kong-phd-fellowship-scheme/tips-submitting-hk-phd-fellowship-application) | Aims, methodology, significance, citations; preliminary results if any |
+| [BTU Cottbus Heritage Studies](https://www.b-tu.de/en/heritagestudies-phd/application/step-by-step/research-proposal) | Mandatory template; abstract, hypotheses, Gantt chart |
+| [Tsinghua](https://yz.tsinghua.edu.cn/en/Admissions/How_to_Apply.htm) | Brief research experience or research plan |
+| [NTU Singapore](https://www.ntu.edu.sg/admissions/graduate/research-programmes) | Proposal "where applicable" |
+
+Shared core: question, method, and contribution, usually with background. Title,
+timetable, references, and supervisor contact are frequent; summary, ethics,
+costs, risks, and AI rules are occasional. Not confirmed: DAAD, Oxford, Imperial,
+UCL, Melbourne, NUS, Peking, Tokyo, and North American programmes.
